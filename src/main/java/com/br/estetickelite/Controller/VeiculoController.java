@@ -1,11 +1,9 @@
+
 package com.br.estetickelite.Controller;
 
 import com.br.estetickelite.Model.Veiculo;
-import com.br.estetickelite.Model.Clientes;
-import com.br.estetickelite.Repository.VeiculosRepository;
-import com.br.estetickelite.Repository.ClientesRepository;
+import com.br.estetickelite.Service.VeiculosService;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -14,18 +12,18 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/veiculos")
 public class VeiculoController {
 
-    @Autowired
-    private VeiculosRepository veiculosRepository;
+    private final VeiculosService veiculosService;
 
-    @Autowired
-    private ClientesRepository clientesRepository;
+    public VeiculoController(VeiculosService veiculosService) {
+        this.veiculosService = veiculosService;
+    }
 
     // Exibir formulário de cadastro
     @GetMapping("/novo")
     public String novo(Model model) {
 
         model.addAttribute("veiculo", new Veiculo());
-        model.addAttribute("clientes", clientesRepository.findAll());
+        model.addAttribute("clientes", veiculosService.listarClientes());
 
         return "veiculos/cadastro";
     }
@@ -36,12 +34,7 @@ public class VeiculoController {
             @ModelAttribute Veiculo veiculo,
             @RequestParam Long clienteId) {
 
-        Clientes cliente = clientesRepository.findById(clienteId)
-                .orElseThrow(() -> new IllegalArgumentException("Cliente não encontrado"));
-
-        veiculo.setCliente(cliente);
-
-        veiculosRepository.save(veiculo);
+        veiculosService.salvar(veiculo, clienteId);
 
         return "redirect:/veiculos/listar";
     }
@@ -50,16 +43,16 @@ public class VeiculoController {
     @GetMapping("/listar")
     public String listar(Model model) {
 
-        model.addAttribute("veiculos", veiculosRepository.findAll());
+        model.addAttribute("veiculos", veiculosService.listarTodos());
 
         return "veiculos/lista";
     }
 
     // Excluir veículo
-    @GetMapping("/excluir/{id}")
+    @PostMapping("/excluir/{id}")
     public String excluir(@PathVariable Long id) {
 
-        veiculosRepository.deleteById(id);
+        veiculosService.excluir(id);
 
         return "redirect:/veiculos/listar";
     }

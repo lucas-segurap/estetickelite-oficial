@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+          content="Gerenciamento de veículos cadastrados na EstetickElite.">
+
+    <title>Veículos Cadastrados | EstetickElite</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .lista-veiculos {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 30px;
+            background: #111;
+            border: 1px solid #d4af37;
+            border-radius: 12px;
+            color: #fff;
+        }
+
+        .lista-veiculos h1 {
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .tabela-veiculos {
+            background: #161616;
+            color: #fff;
+            vertical-align: middle;
+        }
+
+        .tabela-veiculos th {
+            background: #222;
+            color: #d4af37;
+            white-space: nowrap;
+        }
+
+        .tabela-veiculos td {
+            background: #161616;
+            color: #fff;
+        }
+
+        .tabela-veiculos tr:hover td {
+            background: #222;
+        }
+
+        .btn-novo-veiculo {
+            background: #d4af37;
+            color: #080808;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .btn-novo-veiculo:hover {
+            background: #f0d56a;
+            color: #080808;
+        }
+
+        .btn-excluir-veiculo {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 12px;
+        }
+
+        .btn-excluir-veiculo:hover {
+            background: #b02a37;
+        }
+
+        .tabela-container {
+            overflow-x: auto;
+        }
+
+        .mensagem-vazia {
+            padding: 35px;
+            text-align: center;
+            color: #ccc;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- CABEÇALHO -->
+<div th:replace="~{fragments/header :: header}"></div>
+<main class="container">
+
+    <section class="lista-veiculos">
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+                <p class="eyebrow">ESTETICKELITE</p>
+
+                <h1>Veículos cadastrados</h1>
+
+                <p class="text-secondary">
+                    Gerencie os veículos e seus respectivos proprietários.
+                </p>
+            </div>
+
+            <a th:href="@{/veiculos/novo}"
+               class="btn-novo-veiculo">
+
+                + Novo veículo
+
+            </a>
+
+        </div>
+
+        <!-- MENSAGEM DE SUCESSO -->
+        <div th:if="${sucesso}"
+             class="alert alert-success"
+             th:text="${sucesso}">
+        </div>
+
+        <!-- TABELA -->
+        <div class="tabela-container">
+
+            <table class="table tabela-veiculos">
+
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Placa</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Ano</th>
+                    <th>Cor</th>
+                    <th>Proprietário</th>
+                    <th>Ações</th>
+                </tr>
+                </thead>
+
+                <tbody>
+
+                <tr th:each="veiculo : ${veiculos}">
+
+                    <td th:text="${veiculo.id}"></td>
+
+                    <td th:text="${veiculo.placa}"></td>
+
+                    <td th:text="${veiculo.marca}"></td>
+
+                    <td th:text="${veiculo.modelo}"></td>
+
+                    <td th:text="${veiculo.ano}"></td>
+
+                    <td th:text="${veiculo.cor}"></td>
+
+                    <td th:text="${veiculo.cliente.nome}"></td>
+
+                    <td>
+
+                        <form th:action="@{/veiculos/excluir/{id}(id=${veiculo.id})}"
+                              method="post"
+                              onsubmit="return confirm('Deseja realmente excluir este veículo?')">
+
+                            <button type="submit"
+                                    class="btn-excluir-veiculo">
+
+                                Excluir
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                <!-- LISTA VAZIA -->
+                <tr th:if="${#lists.isEmpty(veiculos)}">
+
+                    <td colspan="8" class="mensagem-vazia">
+
+                        Nenhum veículo cadastrado até o momento.
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="mt-4">
+
+            <a th:href="@{/}"
+               class="btn btn-outline-light">
+
+                Voltar para o início
+
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- RODAPÉ -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>

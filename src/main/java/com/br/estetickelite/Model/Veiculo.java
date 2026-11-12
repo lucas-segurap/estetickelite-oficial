@@ -29,18 +29,11 @@ public class Veiculo {
 
     private String cor;
 
+    // Cada veículo pertence a um único cliente
     @ManyToOne
     @JoinColumn(name = "cliente_id", nullable = false)
     private Clientes cliente;
 
-
-    public Clientes getCliente() {
-        return cliente;
-    }
-
-    public void setCliente(Clientes cliente) {
-        this.cliente = cliente;
-    }
     // Construtor vazio obrigatório para o JPA
     public Veiculo() {
     }
@@ -52,7 +45,8 @@ public class Veiculo {
             String marca,
             String modelo,
             Integer ano,
-            String cor) {
+            String cor,
+            Clientes cliente) {
 
         this.id = id;
         this.placa = placa;
@@ -60,6 +54,7 @@ public class Veiculo {
         this.modelo = modelo;
         this.ano = ano;
         this.cor = cor;
+        this.cliente = cliente;
     }
 
     public Long getId() {
@@ -108,5 +103,13 @@ public class Veiculo {
 
     public void setCor(String cor) {
         this.cor = cor;
+    }
+
+    public Clientes getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Clientes cliente) {
+        this.cliente = cliente;
     }
 }

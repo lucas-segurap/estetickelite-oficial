@@ -7,6 +7,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
+import jakarta.persistence.OneToMany;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "clientes")
@@ -35,6 +39,10 @@ public class Clientes {
     private String numero;
 
     private String cep;
+
+    // Um cliente pode possuir vários veículos
+    @OneToMany(mappedBy = "cliente")
+    private List<Veiculo> veiculos = new ArrayList<>();
 
     // Construtor vazio obrigatório para o JPA
     public Clientes() {
@@ -143,5 +151,13 @@ public class Clientes {
 
     public void setCep(String cep) {
         this.cep = cep;
+    }
+
+    public List<Veiculo> getVeiculos() {
+        return veiculos;
+    }
+
+    public void setVeiculos(List<Veiculo> veiculos) {
+        this.veiculos = veiculos;
     }
 }

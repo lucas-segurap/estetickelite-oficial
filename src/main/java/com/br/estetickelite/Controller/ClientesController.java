@@ -1,3 +1,4 @@
+
 package com.br.estetickelite.Controller;
 
 import com.br.estetickelite.Model.Clientes;
@@ -49,38 +50,61 @@ public class ClientesController {
 
             RedirectAttributes redirectAttributes) {
 
-        // Confere se as senhas são iguais
+        // Verifica se a senha foi preenchida
         if (cliente.getSenha() == null
-                || !cliente.getSenha().equals(confirmarSenha)) {
+                || cliente.getSenha().isBlank()) {
 
-            model.addAttribute(
-                    "erroSenha",
+            return erroCadastro(
+                    model, cliente, veiculo,
+                    "A senha é obrigatória."
+            );
+        }
+
+        // Confere se as senhas são iguais
+        if (!cliente.getSenha().equals(confirmarSenha)) {
+
+            return erroCadastro(
+                    model, cliente, veiculo,
                     "As senhas não coincidem."
             );
+        }
 
-            return "cadastro";
+        // Verifica CPF vazio
+        if (cliente.getCpf() == null
+                || cliente.getCpf().isBlank()) {
+
+            return erroCadastro(
+                    model, cliente, veiculo,
+                    "O CPF é obrigatório."
+            );
         }
 
         // Verifica CPF duplicado
         if (clientesService.cpfExiste(cliente.getCpf())) {
 
-            model.addAttribute(
-                    "erroCadastro",
+            return erroCadastro(
+                    model, cliente, veiculo,
                     "Este CPF já está cadastrado."
             );
+        }
 
-            return "cadastro";
+        // Verifica e-mail vazio
+        if (cliente.getEmail() == null
+                || cliente.getEmail().isBlank()) {
+
+            return erroCadastro(
+                    model, cliente, veiculo,
+                    "O e-mail é obrigatório."
+            );
         }
 
         // Verifica e-mail duplicado
         if (clientesService.emailExiste(cliente.getEmail())) {
 
-            model.addAttribute(
-                    "erroCadastro",
+            return erroCadastro(
+                    model, cliente, veiculo,
                     "Este e-mail já está cadastrado."
             );
-
-            return "cadastro";
         }
 
         // Salva cliente e veículo juntos
@@ -92,6 +116,20 @@ public class ClientesController {
         );
 
         return "redirect:/login?sucesso";
+    }
+
+    // Prepara o formulário quando ocorre um erro
+    private String erroCadastro(
+            Model model,
+            Clientes cliente,
+            Veiculo veiculo,
+            String mensagem) {
+
+        model.addAttribute("cliente", cliente);
+        model.addAttribute("veiculo", veiculo);
+        model.addAttribute("erroCadastro", mensagem);
+
+        return "cadastro";
     }
 
     // Lista os clientes
