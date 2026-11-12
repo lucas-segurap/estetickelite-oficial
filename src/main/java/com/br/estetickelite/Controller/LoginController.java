@@ -19,30 +19,33 @@ public class LoginController {
     private final ClientesRepository clientesRepository;
     private final BCryptPasswordEncoder passwordEncoder;
 
-    public LoginController(ClientesRepository clientesRepository) {
-        this.clientesRepository = clientesRepository;
-        this.passwordEncoder = new BCryptPasswordEncoder();
-    }
+    public LoginController(
+            ClientesRepository clientesRepository,
+            BCryptPasswordEncoder passwordEncoder) {
 
-    // =====================================================
-    // LOGIN DO CLIENTE
-    // =====================================================
+        this.clientesRepository = clientesRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     @GetMapping("/login")
     public String abrirLoginCliente() {
         return "login";
     }
+
     @PostMapping("/login")
     public String autenticar(
             @RequestParam("email") String email,
             @RequestParam("senha") String senha,
             HttpSession session) {
 
+        email = email.trim().toLowerCase();
+
         Clientes cliente = clientesRepository
                 .findByEmail(email)
                 .orElse(null);
 
         if (cliente == null
+                || !Boolean.TRUE.equals(cliente.getAtivo())
                 || cliente.getSenha() == null
                 || !passwordEncoder.matches(
                 senha,
@@ -51,16 +54,12 @@ public class LoginController {
             return "redirect:/login?erro";
         }
 
+
         session.setAttribute("clienteId", cliente.getId());
         session.setAttribute("clienteNome", cliente.getNome());
 
         return "redirect:/";
     }
-
-    // =====================================================
-    // PÁGINA DE LOGIN ADMINISTRATIVO
-    // =====================================================
-
 
     @GetMapping("/teste-sessao")
     public String testeSessao(
@@ -80,11 +79,7 @@ public class LoginController {
         return "teste-sessao";
     }
 
-    // =====================================================
-    // LOGOUT DO CLIENTE
-    // =====================================================
-
-    @GetMapping("/logout")
+    @PostMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
         return "redirect:/login?logout";

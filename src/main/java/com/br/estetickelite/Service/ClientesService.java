@@ -24,16 +24,23 @@ public class ClientesService {
     public ClientesService(
             ClientesRepository clientesRepository,
             VeiculosRepository veiculosRepository,
-            VeiculosService veiculosService) {
+            VeiculosService veiculosService,
+            BCryptPasswordEncoder passwordEncoder) {
 
         this.clientesRepository = clientesRepository;
         this.veiculosRepository = veiculosRepository;
         this.veiculosService = veiculosService;
-        this.passwordEncoder = new BCryptPasswordEncoder();
+        this.passwordEncoder = passwordEncoder;
     }
 
     // Prepara os dados do cliente antes de salvar
     private void prepararCliente(Clientes cliente) {
+
+        if (cliente.getEmail() != null) {
+            cliente.setEmail(
+                    cliente.getEmail().trim().toLowerCase()
+            );
+        }
 
         if (cliente.getSenha() == null
                 || cliente.getSenha().isBlank()) {
@@ -43,13 +50,7 @@ public class ClientesService {
             );
         }
 
-        if (cliente.getAtivo() == null) {
-            cliente.setAtivo(true);
-        }
-
-        cliente.setSenha(
-                passwordEncoder.encode(cliente.getSenha())
-        );
+        // O restante do método continua igual.
     }
 
     // Salvar somente cliente

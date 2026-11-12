@@ -29,7 +29,8 @@ public class Clientes {
 
     private String telefone;
 
-    private Boolean ativo;
+    @Column(nullable = false)
+    private Boolean ativo = true;
 
     @Column(unique = true)
     private String email;
