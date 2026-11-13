@@ -18,21 +18,51 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.ResolverStyle;
 import java.time.format.DateTimeParseException;
 import java.util.Map;
+import com.br.estetickelite.Model.Veiculo;
+import com.br.estetickelite.Repository.VeiculosRepository;
+import org.springframework.ui.Model;
+
+import java.util.List;
 
 @Controller
 public class AgendamentoController {
 
     private final AgendamentosService agendamentosService;
+    private final VeiculosRepository veiculosRepository;
 
-    public AgendamentoController(AgendamentosService agendamentosService) {
+    public AgendamentoController(
+            AgendamentosService agendamentosService,
+            VeiculosRepository veiculosRepository) {
+
         this.agendamentosService = agendamentosService;
+        this.veiculosRepository = veiculosRepository;
     }
 
     @GetMapping("/agendamento")
-    public String abrirAgendamento() {
-        return "agendamento";
-    }
+    public String abrirAgendamento(
+            HttpSession session,
+            Model model) {
 
+        Object clienteIdSessao = session.getAttribute("clienteId");
+
+        if (clienteIdSessao == null) {
+            return "redirect:/login?necessario";
+        }
+
+        try {
+            Long clienteId = Long.valueOf(clienteIdSessao.toString());
+
+            List<Veiculo> veiculos =
+                    veiculosRepository.findByClienteId(clienteId);
+
+            model.addAttribute("veiculos", veiculos);
+
+            return "agendamento";
+
+        } catch (NumberFormatException e) {
+            return "redirect:/login?necessario";
+        }
+    }
     @PostMapping("/agendamento")
     public String salvarAgendamento(
 
