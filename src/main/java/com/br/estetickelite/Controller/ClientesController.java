@@ -1,8 +1,6 @@
-
 package com.br.estetickelite.Controller;
 
 import com.br.estetickelite.Model.Clientes;
-import com.br.estetickelite.Model.Veiculo;
 import com.br.estetickelite.Service.ClientesService;
 
 import org.springframework.stereotype.Controller;
@@ -26,50 +24,56 @@ public class ClientesController {
         this.clientesService = clientesService;
     }
 
+    // Abrir página de cadastro
     @GetMapping("/cadastro")
     public String cadastro(Model model) {
 
         model.addAttribute("cliente", new Clientes());
-        model.addAttribute("veiculo", new Veiculo());
 
         return "cadastro";
     }
 
+    // Salvar cadastro do cliente
     @PostMapping("/cadastro")
     public String salvar(
 
             @ModelAttribute("cliente") Clientes cliente,
 
-            @ModelAttribute("veiculo") Veiculo veiculo,
-
-            @RequestParam("confirmarSenha") String confirmarSenha,
+            @RequestParam("confirmarSenha")
+            String confirmarSenha,
 
             Model model,
 
             RedirectAttributes redirectAttributes) {
 
+        // Verificar senha
         if (cliente.getSenha() == null
                 || cliente.getSenha().isBlank()) {
 
             return erroCadastro(
-                    model, cliente, veiculo,
+                    model,
+                    cliente,
                     "A senha é obrigatória."
             );
         }
 
+        // Confirmar senha
         if (!cliente.getSenha().equals(confirmarSenha)) {
 
             return erroCadastro(
-                    model, cliente, veiculo,
+                    model,
+                    cliente,
                     "As senhas não coincidem."
             );
         }
 
+        // Verificar CPF
         if (cliente.getCpf() == null
                 || cliente.getCpf().isBlank()) {
 
             return erroCadastro(
-                    model, cliente, veiculo,
+                    model,
+                    cliente,
                     "O CPF é obrigatório."
             );
         }
@@ -77,16 +81,19 @@ public class ClientesController {
         if (clientesService.cpfExiste(cliente.getCpf())) {
 
             return erroCadastro(
-                    model, cliente, veiculo,
+                    model,
+                    cliente,
                     "Este CPF já está cadastrado."
             );
         }
 
+        // Verificar e-mail
         if (cliente.getEmail() == null
                 || cliente.getEmail().isBlank()) {
 
             return erroCadastro(
-                    model, cliente, veiculo,
+                    model,
+                    cliente,
                     "O e-mail é obrigatório."
             );
         }
@@ -94,12 +101,14 @@ public class ClientesController {
         if (clientesService.emailExiste(cliente.getEmail())) {
 
             return erroCadastro(
-                    model, cliente, veiculo,
+                    model,
+                    cliente,
                     "Este e-mail já está cadastrado."
             );
         }
 
-        clientesService.salvarComVeiculo(cliente, veiculo);
+        // Salvar somente o cliente
+        clientesService.salvar(cliente);
 
         redirectAttributes.addFlashAttribute(
                 "mensagem",
@@ -109,19 +118,23 @@ public class ClientesController {
         return "redirect:/login?sucesso";
     }
 
+    // Exibir erros no cadastro
     private String erroCadastro(
             Model model,
             Clientes cliente,
-            Veiculo veiculo,
             String mensagem) {
 
         model.addAttribute("cliente", cliente);
-        model.addAttribute("veiculo", veiculo);
-        model.addAttribute("erroCadastro", mensagem);
+
+        model.addAttribute(
+                "erroCadastro",
+                mensagem
+        );
 
         return "cadastro";
     }
 
+    // Listar clientes
     @GetMapping("/clientes/listar")
     public String listar(Model model) {
 

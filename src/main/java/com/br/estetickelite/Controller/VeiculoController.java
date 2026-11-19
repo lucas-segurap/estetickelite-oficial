@@ -38,7 +38,7 @@ public class VeiculoController {
         model.addAttribute("veiculo", new Veiculo());
         model.addAttribute("clientes", veiculosService.listarClientes());
 
-        return "veiculos/cadastro";
+        return "veiculos/cadastroVeiculo";
     }
 
     @PostMapping("/salvar")

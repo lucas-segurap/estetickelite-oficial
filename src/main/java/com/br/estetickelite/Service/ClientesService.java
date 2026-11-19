@@ -49,6 +49,13 @@ public class ClientesService {
             );
         }
 
+        // Criptografa a senha antes de salvar
+        if (!cliente.getSenha().matches("^\\$2[aby]\\$\\d{2}\\$.{53}$")) {
+
+            cliente.setSenha(
+                    passwordEncoder.encode(cliente.getSenha())
+            );
+        }
     }
 
     public Clientes salvar(Clientes cliente) {

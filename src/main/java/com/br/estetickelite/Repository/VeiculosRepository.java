@@ -18,4 +18,9 @@ public interface VeiculosRepository
             String placa,
             Long clienteId
     );
+
+    Optional<Veiculo> findByIdAndCliente_Id(
+            Long id,
+            Long clienteId
+    );
 }

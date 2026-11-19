@@ -1,64 +1,86 @@
 <!DOCTYPE html>
 <html lang="pt-BR"
       xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
 
 <body>
 
 <header th:fragment="header" class="header-estetick">
 
-    <div class="container">
-
+    <div class="container header-estetick">
         <div class="header-container">
 
-            <a th:href="@{/}"
-               class="logo-estetick"
-               aria-label="Página inicial EstetickElite">
-
-                <img th:src="@{/img/logo.png}"
-                     alt="Logo EstetickElite">
-
+            <a th:href="@{/}" class="logo-estetick">
+                <img th:src="@{/img/logo.png}" alt="Logo EstetickElite">
                 <span>Estetick<span>Elite</span></span>
-
             </a>
 
             <nav aria-label="Menu principal">
-
                 <ul class="nav-estetick">
 
+                    <li><a th:href="@{/}">Home</a></li>
+
                     <li>
-                        <a th:href="@{/}">Home</a>
+
+                        <a th:if="${session.clienteId == null}"
+                           th:href="@{/cadastro}">
+                            Cadastro
+                        </a>
+
+                        <a th:if="${session.clienteId != null}"
+                           th:href="@{/cliente/veiculos/novo}">
+                            Cadastro
+                        </a>
+
                     </li>
 
                     <li>
-                        <a th:href="@{/cadastro}">Cadastro</a>
+                        <a th:href="@{/agendamento}" aria-current="page">
+                            Agendamento
+                        </a>
                     </li>
 
-                    <li>
-                        <a th:href="@{/agendamento}">Agendamento</a>
-                    </li>
-
-                    <li>
-                        <a th:href="@{/faleconosco}">Fale conosco</a>
-                    </li>
+                    <li><a th:href="@{/faleconosco}">Fale conosco</a></li>
 
                 </ul>
-
             </nav>
 
             <div class="botoes-header">
 
-                <a th:href="@{/cadastro}" class="btn-cadastrar">
+                <a th:if="${session.clienteId == null}"
+                   th:href="@{/cadastro}"
+                   class="btn-cadastrar">
                     Cadastrar
                 </a>
 
-                <a th:href="@{/login}" class="btn-agendar">
+                <a th:if="${session.clienteId != null}"
+                   th:href="@{/cliente/veiculos/novo}"
+                   class="btn-cadastrar">
+                    Cadastrar veículo
+                </a>
+
+                <a th:if="${session.clienteId == null}"
+                   th:href="@{/login}"
+                   class="btn-agendar">
                     Fazer Login
                 </a>
+
+                <form th:if="${session.clienteId != null}"
+                      th:action="@{/logout}"
+                      method="post">
+
+                    <button type="submit" class="btn-agendar">
+                        Sair do site
+                    </button>
+
+                </form>
 
             </div>
 
         </div>
-
     </div>
 
 </header>

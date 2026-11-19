@@ -58,7 +58,7 @@ public class LoginController {
         session.setAttribute("clienteId", cliente.getId());
         session.setAttribute("clienteNome", cliente.getNome());
 
-        return "redirect:/";
+        return "redirect:/agendamento";
     }
 
     @GetMapping("/teste-sessao")
@@ -82,6 +82,6 @@ public class LoginController {
     @PostMapping("/logout")
     public String logout(HttpSession session) {
         session.invalidate();
-        return "redirect:/login?logout";
+        return "redirect:/";
     }
 }

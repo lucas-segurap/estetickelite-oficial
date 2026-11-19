@@ -43,7 +43,11 @@ public class AgendamentoController {
             HttpSession session,
             Model model) {
 
+
         Object clienteIdSessao = session.getAttribute("clienteId");
+
+        System.out.println("Cliente ID existe na sessão: "
+                + (clienteIdSessao != null));
 
         if (clienteIdSessao == null) {
             return "redirect:/login?necessario";
@@ -52,10 +56,16 @@ public class AgendamentoController {
         try {
             Long clienteId = Long.valueOf(clienteIdSessao.toString());
 
+            System.out.println("Cliente ID: " + clienteId);
+
             List<Veiculo> veiculos =
                     veiculosRepository.findByClienteId(clienteId);
 
+            System.out.println("Veículos encontrados: "
+                    + veiculos.size());
+
             model.addAttribute("veiculos", veiculos);
+
 
             return "agendamento";
 
@@ -63,25 +73,25 @@ public class AgendamentoController {
             return "redirect:/login?necessario";
         }
     }
+
+
     @PostMapping("/agendamento")
     public String salvarAgendamento(
 
-            @RequestParam("veiculoCliente")
-            String veiculo,
+            @RequestParam("veiculoId")
+            Long veiculoId,
 
-            @RequestParam("placaCliente")
-            String placa,
 
             @RequestParam("servico")
             String servico,
 
-            @RequestParam("dataCliente")
+            @RequestParam("data")
             String dataTexto,
 
-            @RequestParam("horarioCliente")
+            @RequestParam("horario")
             String horarioTexto,
 
-            @RequestParam(value = "observacoesCliente", required = false)
+            @RequestParam(value = "observacoes", required = false)
             String observacoes,
 
             @RequestParam("pagamento")
@@ -102,15 +112,27 @@ public class AgendamentoController {
             return "redirect:/agendamento?erro=confirmacao";
         }
 
-        if (veiculo == null || veiculo.isBlank()) {
+        Long clienteId;
+
+        try {
+            clienteId = Long.valueOf(clienteIdSessao.toString());
+        } catch (NumberFormatException e) {
+            return "redirect:/login?necessario";
+        }
+
+        Veiculo veiculoSelecionado = veiculosRepository
+                .findByIdAndCliente_Id(veiculoId, clienteId)
+                .orElse(null);
+
+        if (veiculoSelecionado == null) {
             return "redirect:/agendamento?erro=veiculo";
         }
 
-        placa = placa.trim().toUpperCase();
+        String veiculo = veiculoSelecionado.getMarca()
+                + " " + veiculoSelecionado.getModelo();
 
-        if (!placa.matches("^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$")) {
-            return "redirect:/agendamento?erro=placa";
-        }
+        String placa = veiculoSelecionado.getPlaca();
+
 
         try {
 
