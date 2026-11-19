@@ -1,37 +1,23 @@
-
-/* =====================================================
-   ESTETICKELITE
-   PAGAMENTO DEMONSTRATIVO
-===================================================== */
-
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Opções de pagamento
     const pagamentoPix = document.getElementById("pagamentoPix");
     const pagamentoCartao = document.getElementById("pagamentoCartao");
 
-    // Painéis
     const areaPix = document.getElementById("areaPix");
     const areaCartao = document.getElementById("areaCartao");
 
-    // Elementos da demonstração Pix
     const copiarPixDemo = document.getElementById("copiarPixDemo");
     const mensagemPixDemo = document.getElementById("mensagemPixDemo");
 
-    // Campos demonstrativos do cartão
     const numeroCartaoDemo = document.getElementById("numeroCartaoDemo");
     const titularCartaoDemo = document.getElementById("titularCartaoDemo");
     const validadeCartaoDemo = document.getElementById("validadeCartaoDemo");
     const cvvCartaoDemo = document.getElementById("cvvCartaoDemo");
 
-    // Pré-visualização do cartão
     const cartaoNumeroPreview = document.getElementById("cartaoNumeroPreview");
     const cartaoTitularPreview = document.getElementById("cartaoTitularPreview");
     const cartaoValidadePreview = document.getElementById("cartaoValidadePreview");
 
-    /*
-     * Mostra o painel correspondente à forma selecionada.
-     */
     function atualizarFormaPagamento() {
 
         if (!areaPix || !areaCartao) {
@@ -55,10 +41,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     atualizarFormaPagamento();
 
-    /*
-     * O Pix ainda não é real.
-     * Não existe código para copiar ou pagamento para confirmar.
-     */
     if (copiarPixDemo && mensagemPixDemo) {
 
         copiarPixDemo.addEventListener("click", function () {
@@ -68,10 +50,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    /*
-     * Formata o número digitado para a visualização.
-     * Não transmite nem salva os dados do cartão.
-     */
     if (numeroCartaoDemo && cartaoNumeroPreview) {
 
         numeroCartaoDemo.addEventListener("input", function () {
@@ -88,9 +66,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    /*
-     * Atualiza o nome exibido no cartão.
-     */
     if (titularCartaoDemo && cartaoTitularPreview) {
 
         titularCartaoDemo.addEventListener("input", function () {
@@ -102,9 +77,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    /*
-     * Formata a validade como MM/AA.
-     */
     if (validadeCartaoDemo && cartaoValidadePreview) {
 
         validadeCartaoDemo.addEventListener("input", function () {
@@ -122,10 +94,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    /*
-     * Limita o campo CVV demonstrativo a números.
-     * O valor não é exibido no cartão nem enviado pelo formulário.
-     */
     if (cvvCartaoDemo) {
 
         cvvCartaoDemo.addEventListener("input", function () {

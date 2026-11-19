@@ -1,10 +1,3 @@
-
-/* =====================================================
-   ESTETICKELITE
-   AGENDAMENTO
-   Integração com Spring Boot + Thymeleaf
-   ===================================================== */
-
 document.addEventListener("DOMContentLoaded", function () {
 
     const formulario = document.getElementById("formAgendamento");
@@ -15,10 +8,6 @@ document.addEventListener("DOMContentLoaded", function () {
         console.warn("Formulário de agendamento não encontrado.");
         return;
     }
-
-    // =====================================================
-    // FORMATAR DATA: DD/MM/AAAA
-    // =====================================================
 
     if (campoData) {
         campoData.addEventListener("input", function () {
@@ -39,10 +28,6 @@ document.addEventListener("DOMContentLoaded", function () {
             this.value = valor;
         });
     }
-
-    // =====================================================
-    // VALIDAR DATA
-    // =====================================================
 
     function validarData(valor) {
 
@@ -74,10 +59,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return data >= hoje;
     }
 
-    // =====================================================
-    // ENVIAR FORMULÁRIO AO SPRING BOOT
-    // =====================================================
-
     formulario.addEventListener("submit", function (event) {
 
         const dataDigitada = campoData
@@ -99,7 +80,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Verifica se o horário foi selecionado.
         if (!campoHorario || !campoHorario.value) {
             event.preventDefault();
 
@@ -112,7 +92,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Verifica se a forma de pagamento foi selecionada.
         const pagamentoSelecionado = formulario.querySelector(
             'input[name="pagamento"]:checked'
         );
@@ -123,7 +102,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Confirmação obrigatória, conforme o Controller Java.
         const confirmacao = formulario.querySelector(
             'input[name="confirmacao"]'
         );
@@ -139,12 +117,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        /*
-         * Não usar preventDefault() quando tudo estiver válido.
-         *
-         * O navegador enviará os dados ao POST /agendamento.
-         * O Spring Boot validará e salvará o agendamento.
-         */
     });
 
 });

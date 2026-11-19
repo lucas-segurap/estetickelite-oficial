@@ -11,88 +11,75 @@
 
     <title>Login Administrativo | EstetickElite</title>
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
-    <!-- CSS global -->
     <link rel="stylesheet" th:href="@{/css/style.css}">
 
-    <!-- CSS do login -->
     <link rel="stylesheet" th:href="@{/css/login-admin.css}">
 </head>
 
 <body>
 
-    <main class="login-admin">
+<main class="login-admin">
 
-        <section class="login-admin-box" aria-labelledby="tituloLogin">
+    <section class="login-admin-box" aria-labelledby="tituloLogin">
 
-            <!-- LOGO -->
-            <div class="logo-container">
-                <img th:src="@{/img/logo.png}" src="/img/logo.png" alt="Logo EstetickElite" class="logo-login">
-            </div>
+        <div class="logo-container">
+            <img th:src="@{/img/logo.png}" src="/img/logo.png" alt="Logo EstetickElite" class="logo-login">
+        </div>
 
-            <!-- IDENTIFICAÇÃO -->
-            <span class="login-tag">
+        <span class="login-tag">
                 Área restrita
             </span>
 
-            <h1 id="tituloLogin">
-                Login Administrativo
-            </h1>
+        <h1 id="tituloLogin">
+            Login Administrativo
+        </h1>
 
-            <p class="descricao-login">
-                Acesse o painel exclusivo da EstetickElite.
-            </p>
+        <p class="descricao-login">
+            Acesse o painel exclusivo da EstetickElite.
+        </p>
 
-            <!-- MENSAGEM DE ERRO -->
-            <div class="mensagem-login mensagem-erro" th:if="${param.erro}" role="alert">
-                Usuário ou senha inválidos.
+        <div class="mensagem-login mensagem-erro" th:if="${param.erro}" role="alert">
+            Usuário ou senha inválidos.
+        </div>
+
+        <div class="mensagem-login mensagem-sucesso" th:if="${param.logout}" role="status">
+            Você saiu do sistema com segurança.
+        </div>
+
+        <form th:action="@{/admin/login}" method="post">
+
+            <div class="campo">
+                <label for="usuario">Usuário</label>
+                <input type="text" id="usuario" name="usuario" placeholder="Digite seu usuário" required>
             </div>
 
-            <!-- MENSAGEM DE LOGOUT -->
-            <div class="mensagem-login mensagem-sucesso" th:if="${param.logout}" role="status">
-                Você saiu do sistema com segurança.
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
             </div>
 
-            <!-- FORMULÁRIO -->
+            <button type="submit" class="btn-login">
+                Entrar no painel
+            </button>
 
-            <form th:action="@{/admin/login}" method="post">
+        </form>
 
-                <div class="campo">
-                    <label for="usuario">Usuário</label>
-                    <input type="text" id="usuario" name="usuario" placeholder="Digite seu usuário" required>
-                </div>
+        <a th:href="@{/}" href="/" class="voltar-site">
+            <span aria-hidden="true">←</span>
+            Voltar para o site
+        </a>
 
-                <div class="campo">
-                    <label for="senha">Senha</label>
-                    <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
-                </div>
+        <footer class="login-footer">
+            <span class="linha-dourada"></span>
+            <p>ESTETICKELITE</p>
+            <small>Área administrativa protegida</small>
+        </footer>
 
-                <button type="submit" class="btn-login">
-                    Entrar no painel
-                </button>
+    </section>
 
-            </form>
-
-
-            <!-- VOLTAR -->
-            <a th:href="@{/}" href="/" class="voltar-site">
-                <span aria-hidden="true">←</span>
-                Voltar para o site
-            </a>
-
-            <!-- RODAPÉ -->
-            <footer class="login-footer">
-                <span class="linha-dourada"></span>
-                <p>ESTETICKELITE</p>
-                <small>Área administrativa protegida</small>
-            </footer>
-
-        </section>
-
-    </main>
+</main>
 
 </body>
-
 </html>

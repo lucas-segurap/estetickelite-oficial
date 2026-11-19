@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
@@ -93,8 +92,8 @@
 
 <body>
 
-<!-- CABEÇALHO -->
 <div th:replace="~{fragments/header :: header}"></div>
+
 <main class="container">
 
     <section class="lista-veiculos">
@@ -121,13 +120,11 @@
 
         </div>
 
-        <!-- MENSAGEM DE SUCESSO -->
         <div th:if="${sucesso}"
              class="alert alert-success"
              th:text="${sucesso}">
         </div>
 
-        <!-- TABELA -->
         <div class="tabela-container">
 
             <table class="table tabela-veiculos">
@@ -182,7 +179,6 @@
 
                 </tr>
 
-                <!-- LISTA VAZIA -->
                 <tr th:if="${#lists.isEmpty(veiculos)}">
 
                     <td colspan="8" class="mensagem-vazia">
@@ -214,7 +210,6 @@
 
 </main>
 
-<!-- RODAPÉ -->
 <div th:replace="~{fragments/footer :: footer}"></div>
 <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
 
