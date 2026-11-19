@@ -20,14 +20,12 @@ public class VeiculoController {
         this.veiculosService = veiculosService;
     }
 
-    // Verifica se o administrador está autenticado
     private boolean estaAutenticado(HttpSession session) {
         return Boolean.TRUE.equals(
                 session.getAttribute("adminLogado")
         );
     }
 
-    // Exibir formulário de cadastro
     @GetMapping("/novo")
     public String novo(
             Model model,
@@ -43,7 +41,6 @@ public class VeiculoController {
         return "veiculos/cadastro";
     }
 
-    // Salvar veículo
     @PostMapping("/salvar")
     public String salvar(
             @ModelAttribute Veiculo veiculo,
@@ -59,7 +56,6 @@ public class VeiculoController {
         return "redirect:/veiculos/listar";
     }
 
-    // Listar veículos
     @GetMapping("/listar")
     public String listar(
             Model model,
@@ -77,7 +73,6 @@ public class VeiculoController {
         return "veiculos/lista";
     }
 
-    // Excluir veículo
     @PostMapping("/excluir/{id}")
     public String excluir(
             @PathVariable Long id,

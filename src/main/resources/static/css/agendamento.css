@@ -1,14 +1,4 @@
 
-/* =========================================================
-   ESTETICKELITE
-   AGENDAMENTO DE SERVIÇOS
-   IDENTIDADE VISUAL: PRETO + DOURADO
-   ========================================================= */
-
-
-/* =========================================================
-   1. VARIÁVEIS
-   ========================================================= */
 
 :root {
     --preto: #080808;
@@ -26,9 +16,6 @@
 }
 
 
-/* =========================================================
-   2. CONFIGURAÇÕES GERAIS
-   ========================================================= */
 
 * {
     margin: 0;
@@ -77,9 +64,6 @@ textarea {
 }
 
 
-/* =========================================================
-   3. CABEÇALHO
-   ========================================================= */
 
 header {
     position: relative;
@@ -106,7 +90,6 @@ header {
 }
 
 
-/* LOGO */
 
 .logo-estetick {
     display: inline-flex;
@@ -138,7 +121,6 @@ header {
 }
 
 
-/* MENU */
 
 .nav-estetick {
     display: flex;
@@ -194,7 +176,6 @@ header {
 }
 
 
-/* BOTÕES DO CABEÇALHO */
 
 .botoes-header {
     display: flex;
@@ -242,9 +223,7 @@ header {
 }
 
 
-/* =========================================================
-   4. CONTEÚDO PRINCIPAL
-   ========================================================= */
+
 
 main.container {
     width: 100%;
@@ -271,7 +250,6 @@ main.container {
 }
 
 
-/* TÍTULO */
 
 .agendamento h1 {
     margin-bottom: 12px;
@@ -292,9 +270,6 @@ main.container {
 }
 
 
-/* =========================================================
-   5. FORMULÁRIO
-   ========================================================= */
 
 #formAgendamento {
     display: flex;
@@ -313,7 +288,7 @@ main.container {
 }
 
 
-/* CAMPOS */
+
 
 #formAgendamento input[type="text"],
 #formAgendamento input[type="time"],
@@ -361,17 +336,12 @@ main.container {
 }
 
 
-/* OBSERVAÇÕES */
 
 #formAgendamento textarea {
     min-height: 115px;
     resize: vertical;
 }
 
-
-/* =========================================================
-   6. FORMAS DE PAGAMENTO
-   ========================================================= */
 
 #formAgendamento > p {
     margin-top: 18px;
@@ -418,7 +388,6 @@ main.container {
 }
 
 
-/* CONFIRMAÇÃO */
 
 #formAgendamento > label:has(input[type="checkbox"]) {
     display: flex;
@@ -438,10 +407,6 @@ main.container {
     margin-top: 5px;
 }
 
-
-/* =========================================================
-   7. BOTÃO DE CONFIRMAR
-   ========================================================= */
 
 #formAgendamento button[type="submit"] {
     width: 100%;
@@ -481,9 +446,6 @@ main.container {
 }
 
 
-/* =========================================================
-   8. RODAPÉ
-   ========================================================= */
 
 footer {
     width: 100%;
@@ -539,9 +501,6 @@ footer {
 }
 
 
-/* =========================================================
-   9. RESPONSIVIDADE
-   ========================================================= */
 
 @media (max-width: 992px) {
 
@@ -644,9 +603,6 @@ footer {
 }
 
 
-/* =========================================================
-   10. ACESSIBILIDADE
-   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -659,10 +615,6 @@ footer {
     }
 }
 
-/* =====================================================
-   ESTETICKELITE
-   PAGAMENTO - PRETO E DOURADO
-===================================================== */
 
 .pagamento-section {
     width: 100%;
@@ -712,7 +664,6 @@ footer {
     margin: 0;
 }
 
-/* OPÇÕES DE PAGAMENTO */
 
 .pagamento-opcoes {
     display: grid;
@@ -809,7 +760,6 @@ footer {
     background: #ffffff;
 }
 
-/* PAINÉIS */
 
 .pagamento-detalhes {
     margin-top: 22px;
@@ -865,7 +815,6 @@ footer {
     margin: 13px 0 22px;
 }
 
-/* PIX */
 
 .pix-conteudo {
     display: flex;
@@ -974,7 +923,6 @@ footer {
     margin-bottom: 0;
 }
 
-/* CARTÃO ILUSTRATIVO */
 
 .cartao-visual {
     position: relative;
@@ -1060,7 +1008,6 @@ footer {
     overflow-wrap: anywhere;
 }
 
-/* CAMPOS DEMONSTRATIVOS */
 
 .cartao-formulario {
     display: grid;
@@ -1118,7 +1065,6 @@ footer {
     line-height: 1.7;
 }
 
-/* RESPONSIVIDADE */
 
 @media (max-width: 600px) {
     .pagamento-section {
@@ -1170,53 +1116,44 @@ footer {
     }
 }
 
-/* =====================================================
-   ESTETICKELITE
-   CORES DOS PLACEHOLDERS
-===================================================== */
 
-/* Campos de texto, e-mail, telefone, data e outros */
+
 input::placeholder,
 textarea::placeholder {
     color: #a6a6a6;
     opacity: 1;
 }
 
-/* Campos da área de pagamento */
 .pagamento-section input::placeholder,
 .pagamento-section textarea::placeholder {
     color: #b5a66e;
     opacity: 1;
 }
 
-/* Campos demonstrativos do cartão */
 .campo-cartao input::placeholder {
     color: #b5a66e;
     opacity: 1;
 }
 
-/* Compatibilidade com navegadores */
+
 input::-webkit-input-placeholder,
 textarea::-webkit-input-placeholder {
     color: #a6a6a6;
     opacity: 1;
 }
 
-/* Quando o usuário clica no campo */
 input:focus::placeholder,
 textarea:focus::placeholder {
     color: #777777;
     opacity: 1;
 }
 
-/* Campos desabilitados */
 input:disabled::placeholder,
 textarea:disabled::placeholder {
     color: #777777;
     opacity: 1;
 }
 
-/* CONFIRMAÇÃO DO AGENDAMENTO */
 
 .confirmacao-agendamento {
     margin: 24px 0;

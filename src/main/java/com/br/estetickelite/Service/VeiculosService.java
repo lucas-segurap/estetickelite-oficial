@@ -24,7 +24,6 @@ public class VeiculosService {
         this.clientesRepository = clientesRepository;
     }
 
-    // Validar os dados do veículo
     public void validarVeiculo(Veiculo veiculo) {
 
         if (veiculo.getPlaca() == null ||
@@ -84,7 +83,6 @@ public class VeiculosService {
         veiculo.setCor(veiculo.getCor().trim());
     }
 
-    // Cadastrar veículo
     public Veiculo salvar(Veiculo veiculo, Long clienteId) {
 
         validarVeiculo(veiculo);
@@ -113,17 +111,14 @@ public class VeiculosService {
         return veiculosRepository.save(veiculo);
     }
 
-    // Listar todos os veículos
     public List<Veiculo> listarTodos() {
         return veiculosRepository.findAll();
     }
 
-    // Listar clientes para o formulário
     public List<Clientes> listarClientes() {
         return clientesRepository.findAll();
     }
 
-    // Excluir veículo
     public void excluir(Long id) {
 
         if (!veiculosRepository.existsById(id)) {

@@ -39,13 +39,11 @@ public class AdminController {
         this.mensagemContatoService = mensagemContatoService;
     }
 
-    // Abre a tela de login administrativo
     @GetMapping("/login")
     public String abrirLogin() {
         return "login-admin";
     }
 
-    // Valida o login administrativo
     @PostMapping("/login")
     public String autenticar(
             @RequestParam("usuario") String usuario,
@@ -64,7 +62,6 @@ public class AdminController {
         return "redirect:/admin";
     }
 
-    // Exibe o painel e carrega os agendamentos
     @GetMapping
     public String abrirPainel(
             HttpSession session,
@@ -77,7 +74,6 @@ public class AdminController {
         List<Agendamentos> agendamentos =
                 agendamentosService.listarTodos();
 
-        // Diagnóstico temporário no console do IntelliJ
         System.out.println("================================");
         System.out.println(
                 "TOTAL DE AGENDAMENTOS: "
@@ -130,7 +126,6 @@ public class AdminController {
         return "admin";
     }
 
-    // Inicia o atendimento
     @PostMapping("/agendamentos/{id}/iniciar")
     public String iniciarAtendimento(
             @PathVariable Long id,
@@ -145,7 +140,6 @@ public class AdminController {
         return "redirect:/admin";
     }
 
-    // Conclui o atendimento
     @PostMapping("/agendamentos/{id}/concluir")
     public String concluirAgendamento(
             @PathVariable Long id,
@@ -160,7 +154,6 @@ public class AdminController {
         return "redirect:/admin";
     }
 
-    // Cancela o agendamento
     @PostMapping("/agendamentos/{id}/cancelar")
     public String cancelarAgendamento(
             @PathVariable Long id,
@@ -175,7 +168,6 @@ public class AdminController {
         return "redirect:/admin";
     }
 
-    // Exclui o agendamento
     @PostMapping("/agendamentos/{id}/excluir")
     public String excluirAgendamento(
             @PathVariable Long id,
@@ -190,7 +182,6 @@ public class AdminController {
         return "redirect:/admin";
     }
 
-    // Exibe as mensagens recebidas
     @GetMapping("/mensagens")
     public String abrirMensagens(
             HttpSession session,
@@ -208,7 +199,6 @@ public class AdminController {
         return "mensagens-admin";
     }
 
-    // Encerra a sessão administrativa
     @PostMapping("/logout")
     public String logout(HttpSession session) {
 
@@ -217,7 +207,6 @@ public class AdminController {
         return "redirect:/admin/login?logout";
     }
 
-    // Verifica se o administrador está autenticado
     private boolean estaAutenticado(HttpSession session) {
         return Boolean.TRUE.equals(
                 session.getAttribute("adminLogado")

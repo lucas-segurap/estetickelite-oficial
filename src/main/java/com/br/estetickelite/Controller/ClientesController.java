@@ -26,7 +26,6 @@ public class ClientesController {
         this.clientesService = clientesService;
     }
 
-    // Exibe o formulário de cadastro
     @GetMapping("/cadastro")
     public String cadastro(Model model) {
 
@@ -36,7 +35,6 @@ public class ClientesController {
         return "cadastro";
     }
 
-    // Recebe e salva cliente e veículo
     @PostMapping("/cadastro")
     public String salvar(
 
@@ -50,7 +48,6 @@ public class ClientesController {
 
             RedirectAttributes redirectAttributes) {
 
-        // Verifica se a senha foi preenchida
         if (cliente.getSenha() == null
                 || cliente.getSenha().isBlank()) {
 
@@ -60,7 +57,6 @@ public class ClientesController {
             );
         }
 
-        // Confere se as senhas são iguais
         if (!cliente.getSenha().equals(confirmarSenha)) {
 
             return erroCadastro(
@@ -69,7 +65,6 @@ public class ClientesController {
             );
         }
 
-        // Verifica CPF vazio
         if (cliente.getCpf() == null
                 || cliente.getCpf().isBlank()) {
 
@@ -79,7 +74,6 @@ public class ClientesController {
             );
         }
 
-        // Verifica CPF duplicado
         if (clientesService.cpfExiste(cliente.getCpf())) {
 
             return erroCadastro(
@@ -88,7 +82,6 @@ public class ClientesController {
             );
         }
 
-        // Verifica e-mail vazio
         if (cliente.getEmail() == null
                 || cliente.getEmail().isBlank()) {
 
@@ -98,7 +91,6 @@ public class ClientesController {
             );
         }
 
-        // Verifica e-mail duplicado
         if (clientesService.emailExiste(cliente.getEmail())) {
 
             return erroCadastro(
@@ -107,7 +99,6 @@ public class ClientesController {
             );
         }
 
-        // Salva cliente e veículo juntos
         clientesService.salvarComVeiculo(cliente, veiculo);
 
         redirectAttributes.addFlashAttribute(
@@ -118,7 +109,6 @@ public class ClientesController {
         return "redirect:/login?sucesso";
     }
 
-    // Prepara o formulário quando ocorre um erro
     private String erroCadastro(
             Model model,
             Clientes cliente,
@@ -132,7 +122,6 @@ public class ClientesController {
         return "cadastro";
     }
 
-    // Lista os clientes
     @GetMapping("/clientes/listar")
     public String listar(Model model) {
 

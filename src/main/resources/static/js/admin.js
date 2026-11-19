@@ -1,15 +1,9 @@
 
-/* =====================================================
-   ESTETICKELITE
-   PAINEL ADMINISTRATIVO
-   JavaScript + Spring Boot + Thymeleaf
-   Identidade visual: Preto + Dourado
-   ===================================================== */
+
 
 document.addEventListener("DOMContentLoaded", function () {
     "use strict";
 
-    /* 1. ELEMENTOS DO HTML */
 
     const listaAgendados = document.getElementById("listaAgendados");
     const contadorAgendados = document.getElementById("contadorAgendados");
@@ -17,7 +11,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const graficoStatus = document.getElementById("graficoStatus");
     const graficoServicos = document.getElementById("graficoServicos");
 
-    /* 2. AGENDAMENTOS RENDERIZADOS PELO THYMELEAF */
 
     const agendamentos = listaAgendados
         ? Array.from(
@@ -29,7 +22,7 @@ document.addEventListener("DOMContentLoaded", function () {
         contadorAgendados.textContent = agendamentos.length;
     }
 
-    /* 3. FUNÇÕES AUXILIARES */
+
 
     function obterCampo(agendamento, nomeCampo) {
         const campos = agendamento.querySelectorAll("p");
@@ -74,7 +67,6 @@ document.addEventListener("DOMContentLoaded", function () {
         return contagem;
     }
 
-    /* 4. CONFIGURAÇÃO VISUAL */
 
     const coresDouradas = [
         "#d4af37",
@@ -105,7 +97,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    /* 5. GRÁFICO DE AGENDAMENTOS POR DATA */
 
     if (graficoStatus) {
         destruirGrafico(graficoStatus);
@@ -175,7 +166,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    /* 6. GRÁFICO POR CÓDIGO DO SERVIÇO */
 
     if (graficoServicos) {
         destruirGrafico(graficoServicos);
@@ -255,7 +245,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    /* 7. LOG DE VERIFICAÇÃO */
+
 
     console.info("EstetickElite: painel carregado.", {
         quantidadeAgendamentos: agendamentos.length

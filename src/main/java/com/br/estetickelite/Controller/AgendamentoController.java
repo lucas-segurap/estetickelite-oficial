@@ -94,7 +94,6 @@ public class AgendamentoController {
 
         Object clienteIdSessao = session.getAttribute("clienteId");
 
-        // Verifica se o cliente está conectado.
         if (clienteIdSessao == null) {
             return "redirect:/login?necessario";
         }
@@ -103,12 +102,10 @@ public class AgendamentoController {
             return "redirect:/agendamento?erro=confirmacao";
         }
 
-        // Validação do veículo.
         if (veiculo == null || veiculo.isBlank()) {
             return "redirect:/agendamento?erro=veiculo";
         }
 
-        // Normalização e validação da placa.
         placa = placa.trim().toUpperCase();
 
         if (!placa.matches("^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$")) {
@@ -129,7 +126,6 @@ public class AgendamentoController {
                 return "redirect:/agendamento?erro=data";
             }
 
-            // Códigos dos serviços.
             Map<String, Integer> servicos = Map.ofEntries(
                     Map.entry("Lavagem técnica", 1),
                     Map.entry("Enceramento Wax", 2),
@@ -144,7 +140,6 @@ public class AgendamentoController {
                     Map.entry("Combo Elite", 11)
             );
 
-            // Preços dos serviços.
             Map<String, BigDecimal> precos = Map.ofEntries(
                     Map.entry("Lavagem técnica", new BigDecimal("80.00")),
                     Map.entry("Enceramento Wax", new BigDecimal("250.00")),
@@ -167,8 +162,6 @@ public class AgendamentoController {
                 return "redirect:/agendamento?erro=servico";
             }
 
-            // Forma de pagamento.
-            // O HTML envia 1 para Pix e 2 para Cartão.
             Integer formaPagamento = switch (pagamento) {
                 case "1" -> 1;
                 case "2" -> 2;
@@ -180,7 +173,6 @@ public class AgendamentoController {
                 return "redirect:/agendamento?erro=pagamento";
             }
 
-            // Criação do agendamento.
             Agendamentos agendamento = new Agendamentos();
 
             agendamento.setClienteId(
@@ -207,7 +199,6 @@ public class AgendamentoController {
 
             agendamento.setStatus("AGENDADO");
 
-            // Salva no banco.
             Agendamentos salvo = agendamentosService.salvar(agendamento);
 
             System.out.println("=== AGENDAMENTO SALVO ===");

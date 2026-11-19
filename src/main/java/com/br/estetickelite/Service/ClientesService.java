@@ -33,7 +33,6 @@ public class ClientesService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    // Prepara os dados do cliente antes de salvar
     private void prepararCliente(Clientes cliente) {
 
         if (cliente.getEmail() != null) {
@@ -50,10 +49,8 @@ public class ClientesService {
             );
         }
 
-        // O restante do método continua igual.
     }
 
-    // Salvar somente cliente
     public Clientes salvar(Clientes cliente) {
 
         prepararCliente(cliente);
@@ -61,16 +58,13 @@ public class ClientesService {
         return clientesRepository.save(cliente);
     }
 
-    // Salvar cliente e primeiro veículo juntos
     @Transactional
     public Clientes salvarComVeiculo(
             Clientes cliente,
             Veiculo veiculo) {
 
-        // 1. Validar os dados do veículo
         veiculosService.validarVeiculo(veiculo);
 
-        // 2. Verificar se a placa já está cadastrada
         if (veiculosRepository.existsByPlaca(veiculo.getPlaca())) {
 
             throw new IllegalArgumentException(
@@ -78,43 +72,34 @@ public class ClientesService {
             );
         }
 
-        // 3. Preparar os dados do cliente
         prepararCliente(cliente);
 
-        // 4. Salvar o cliente
         Clientes clienteSalvo =
                 clientesRepository.save(cliente);
 
-        // 5. Associar o veículo ao cliente
         veiculo.setCliente(clienteSalvo);
 
-        // 6. Salvar o veículo
         veiculosRepository.save(veiculo);
 
         return clienteSalvo;
     }
 
-    // Listar todos os clientes
     public List<Clientes> listarTodos() {
         return clientesRepository.findAll();
     }
 
-    // Buscar cliente pelo ID
     public Optional<Clientes> buscarPorId(Long id) {
         return clientesRepository.findById(id);
     }
 
-    // Verificar CPF
     public boolean cpfExiste(String cpf) {
         return clientesRepository.existsByCpf(cpf);
     }
 
-    // Verificar e-mail
     public boolean emailExiste(String email) {
         return clientesRepository.existsByEmail(email);
     }
 
-    // Excluir cliente
     public void excluir(Long id) {
         clientesRepository.deleteById(id);
     }

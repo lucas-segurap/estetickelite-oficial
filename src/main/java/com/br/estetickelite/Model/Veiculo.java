@@ -29,16 +29,13 @@ public class Veiculo {
 
     private String cor;
 
-    // Cada veículo pertence a um único cliente
     @ManyToOne
     @JoinColumn(name = "cliente_id", nullable = false)
     private Clientes cliente;
 
-    // Construtor vazio obrigatório para o JPA
     public Veiculo() {
     }
 
-    // Construtor completo
     public Veiculo(
             Long id,
             String placa,

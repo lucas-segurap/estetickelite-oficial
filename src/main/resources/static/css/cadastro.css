@@ -1,11 +1,4 @@
 
-/* =====================================================
-   ESTETICKELITE
-   CADASTRO DE CLIENTES
-   IDENTIDADE VISUAL: PRETO + DOURADO
-===================================================== */
-
-/* 1. Variáveis */
 
 :root {
     --preto: #080808;
@@ -21,7 +14,6 @@
     --sombra: 0 12px 35px rgba(0, 0, 0, 0.35);
 }
 
-/* 2. Reset geral */
 
 * {
     margin: 0;
@@ -56,14 +48,6 @@ img {
     max-width: 100%;
 }
 
-/* =====================================================
-   3. CABEÇALHO
-===================================================== */
-
-/* =====================================================
-   HEADER - ESTETICKELITE
-   IDENTIDADE VISUAL: PRETO + DOURADO
-===================================================== */
 
 header,
 .header-estetick {
@@ -75,7 +59,6 @@ header,
     z-index: 1000;
 }
 
-/* Linha dourada */
 
 .header-estetick::after {
     content: "";
@@ -92,7 +75,7 @@ header,
     );
 }
 
-/* Container */
+
 
 .header-estetick .header-container {
     width: 100%;
@@ -107,7 +90,7 @@ header,
     gap: 30px;
 }
 
-/* Logo */
+
 
 .header-estetick .logo-estetick {
     display: inline-flex;
@@ -140,7 +123,7 @@ header,
     color: var(--dourado);
 }
 
-/* Navegação */
+
 
 .header-estetick nav {
     min-width: 0;
@@ -194,7 +177,6 @@ header,
     width: 100%;
 }
 
-/* Botões */
 
 .header-estetick .botoes-header {
     display: flex;
@@ -221,7 +203,7 @@ header,
     transition: all 0.3s ease;
 }
 
-/* Cadastrar */
+
 
 .header-estetick .btn-cadastrar {
     color: var(--dourado);
@@ -235,7 +217,6 @@ header,
     transform: translateY(-2px);
 }
 
-/* Agendar */
 
 .header-estetick .btn-agendar {
     color: var(--preto);
@@ -250,7 +231,6 @@ header,
     box-shadow: 0 8px 22px rgba(212, 175, 55, 0.25);
 }
 
-/* Responsividade */
 
 @media (max-width: 1000px) {
     .header-estetick .header-container {
@@ -306,9 +286,7 @@ header,
 }
 
 
-/* =====================================================
-   4. CONTEÚDO PRINCIPAL
-===================================================== */
+
 
 .cadastro-main {
     flex: 1;
@@ -329,7 +307,7 @@ header,
             var(--preto);
 }
 
-/* Cartão */
+
 
 .cadastro {
     width: 100%;
@@ -345,7 +323,6 @@ header,
     box-shadow: var(--sombra);
 }
 
-/* Título */
 
 .eyebrow {
     margin-bottom: 8px;
@@ -387,9 +364,7 @@ header,
     text-align: center;
 }
 
-/* =====================================================
-   5. FORMULÁRIO
-===================================================== */
+
 
 .cadastro form {
     margin-top: 26px;
@@ -455,7 +430,6 @@ header,
     font-size: 0.82rem;
 }
 
-/* Botão de envio */
 
 .btn-estetick {
     min-height: 49px;
@@ -495,7 +469,6 @@ header,
     transform: translateY(0);
 }
 
-/* Mensagens */
 
 .cadastro .alert {
     margin-top: 16px;
@@ -517,7 +490,6 @@ header,
     border-color: #28653b;
 }
 
-/* Link para login */
 
 .login-link {
     margin: 22px 0 0;
@@ -539,9 +511,7 @@ header,
 
 
 
-/* =====================================================
-   7. ACESSIBILIDADE
-===================================================== */
+
 
 a:focus-visible,
 button:focus-visible,
@@ -550,9 +520,7 @@ input:focus-visible {
     outline-offset: 3px;
 }
 
-/* =====================================================
-   8. TABLETS
-===================================================== */
+
 
 @media (max-width: 1100px) {
     .header-container {
@@ -574,9 +542,7 @@ input:focus-visible {
     }
 }
 
-/* =====================================================
-   9. CELULARES
-===================================================== */
+
 
 @media (max-width: 768px) {
     .header-container {
@@ -627,9 +593,7 @@ input:focus-visible {
     }
 }
 
-/* =====================================================
-   10. CELULARES PEQUENOS
-===================================================== */
+
 
 @media (max-width: 400px) {
     .header-estetick {
@@ -659,9 +623,6 @@ input:focus-visible {
     }
 }
 
-/* =====================================================
-   11. REDUÇÃO DE MOVIMENTO
-===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -674,30 +635,7 @@ input:focus-visible {
     }
 }
 
-/* =====================================================
-   ESTETICKELITE — FOOTER
-   IDENTIDADE VISUAL: PRETO + DOURADO
-===================================================== */
 
-
-/* =====================================================
-   FOOTER PRINCIPAL
-===================================================== */
-
-footer {
-    width: 100%;
-    background: linear-gradient(135deg, #030303, #121212, #030303);
-    color: #ffffff;
-    border-top: 1px solid rgba(212, 175, 55, 0.45);
-    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.6);
-    position: relative;
-    padding: 35px 0;
-}
-
-
-/* =====================================================
-   LINHA DOURADA
-===================================================== */
 
 footer::before {
     content: "";
@@ -719,9 +657,6 @@ footer::before {
 }
 
 
-/* =====================================================
-   FOOTER ESTETICK
-===================================================== */
 
 .footer-estetick {
     background-color: #000000;
@@ -730,18 +665,13 @@ footer::before {
 }
 
 
-/* =====================================================
-   CONTAINER
-===================================================== */
+
 
 .footer-estetick .footer-container {
     min-height: 120px;
 }
 
 
-/* =====================================================
-   LOGO
-===================================================== */
 
 .footer-estetick .logo-footer {
     text-decoration: none;
@@ -757,9 +687,7 @@ footer::before {
 }
 
 
-/* =====================================================
-   DIREITOS AUTORAIS
-===================================================== */
+
 
 .footer-estetick .copyright {
     color: #999999;
@@ -767,9 +695,6 @@ footer::before {
 }
 
 
-/* =====================================================
-   LINKS
-===================================================== */
 
 .footer-estetick .nav-link {
     color: #999999 !important;
@@ -783,18 +708,13 @@ footer::before {
 }
 
 
-/* =====================================================
-   LINHA DOURADA
-===================================================== */
 
 .footer-estetick .linha-dourada {
     border-top: 1px solid #d4af37;
 }
 
 
-/* =====================================================
-   BOTÃO ADMINISTRATIVO
-===================================================== */
+
 
 .btn-admin {
     color: #555555;
@@ -810,10 +730,6 @@ footer::before {
     opacity: 1;
 }
 
-
-/* =====================================================
-   RESPONSIVIDADE
-===================================================== */
 
 @media (max-width: 768px) {
 

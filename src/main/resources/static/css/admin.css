@@ -1,12 +1,4 @@
 
-/* =====================================================
-   ESTETICKELITE
-   PAINEL ADMINISTRATIVO
-   IDENTIDADE VISUAL: PRETO + DOURADO
-===================================================== */
-
-/* 1. VARIÁVEIS */
-
 :root {
     --preto: #080808;
     --preto-secundario: #111111;
@@ -27,7 +19,7 @@
     --transicao: 0.3s ease;
 }
 
-/* 2. RESET */
+
 
 * {
     margin: 0;
@@ -56,7 +48,7 @@ body {
     line-height: 1.6;
 }
 
-/* 3. CABEÇALHO */
+
 
 header {
     width: 100%;
@@ -100,7 +92,6 @@ header > div:last-child {
     gap: 12px;
 }
 
-/* 4. BOTÕES */
 
 .botao {
     min-height: 42px;
@@ -143,7 +134,6 @@ header > div:last-child {
     color: var(--branco);
 }
 
-/* 5. RESUMO DOS AGENDAMENTOS */
 
 .resumo {
     width: 90%;
@@ -195,7 +185,6 @@ header > div:last-child {
     font-weight: 900;
 }
 
-/* 6. TÍTULO DA SEÇÃO */
 
 .secao-titulo {
     width: 90%;
@@ -219,7 +208,6 @@ header > div:last-child {
     border-radius: 5px;
 }
 
-/* 7. LISTA DE AGENDAMENTOS */
 
 .lista {
     width: 90%;
@@ -261,7 +249,6 @@ header > div:last-child {
     font-weight: 800;
 }
 
-/* 8. STATUS */
 
 .status {
     width: fit-content;
@@ -279,7 +266,6 @@ header > div:last-child {
     letter-spacing: 0.7px;
 }
 
-/* 9. INFORMAÇÕES */
 
 .linha {
     margin-bottom: 11px;
@@ -297,7 +283,6 @@ header > div:last-child {
     color: var(--cinza-texto);
 }
 
-/* 10. AÇÕES */
 
 .acoes {
     margin-top: 22px;
@@ -321,7 +306,6 @@ header > div:last-child {
     font-size: 12px;
 }
 
-/* 11. LISTA VAZIA */
 
 .vazio {
     grid-column: 1 / -1;
@@ -345,7 +329,6 @@ header > div:last-child {
     font-size: 14px;
 }
 
-/* 12. ACESSIBILIDADE */
 
 a:focus-visible,
 button:focus-visible {
@@ -353,7 +336,6 @@ button:focus-visible {
     outline-offset: 4px;
 }
 
-/* 13. TABLETS */
 
 @media (max-width: 1100px) {
     .resumo {
@@ -365,7 +347,6 @@ button:focus-visible {
     }
 }
 
-/* 14. CELULARES */
 
 @media (max-width: 650px) {
     header {
@@ -425,7 +406,6 @@ button:focus-visible {
     }
 }
 
-/* 15. CELULARES PEQUENOS */
 
 @media (max-width: 380px) {
     .resumo {
@@ -441,7 +421,6 @@ button:focus-visible {
     }
 }
 
-/* 16. REDUÇÃO DE MOVIMENTO */
 
 @media (prefers-reduced-motion: reduce) {
     *,

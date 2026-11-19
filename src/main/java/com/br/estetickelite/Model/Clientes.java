@@ -41,15 +41,12 @@ public class Clientes {
 
     private String cep;
 
-    // Um cliente pode possuir vários veículos
     @OneToMany(mappedBy = "cliente")
     private List<Veiculo> veiculos = new ArrayList<>();
 
-    // Construtor vazio obrigatório para o JPA
     public Clientes() {
     }
 
-    // Construtor completo
     public Clientes(
             Long id,
             String nome,
