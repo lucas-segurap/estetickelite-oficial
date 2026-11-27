@@ -137,7 +137,7 @@
 
                 Você ainda não possui veículos cadastrados.
 
-                <a th:href="@{/veiculos/novo}">
+                <a th:href="@{/cliente/veiculos/novo}">
                     Cadastre seu veículo aqui.
                 </a>
 
@@ -195,12 +195,23 @@
 
 
             <!-- HORÁRIO -->
-            <label for="horarioCliente">Horário</label>
+            <label for="horarioCliente">Horário disponível</label>
 
-            <input type="time"
-                   id="horarioCliente"
-                   name="horario"
-                   required>
+            <select id="horarioCliente"
+                    name="horario"
+                    required
+                    disabled>
+
+                <option value="">
+                    Selecione uma data primeiro
+                </option>
+
+            </select>
+
+            <p id="mensagemHorarios"
+               style="color: #cccccc; font-size: 0.9rem;">
+                Escolha uma data para consultar os horários disponíveis.
+            </p>
 
 
             <!-- OBSERVAÇÕES -->
@@ -571,7 +582,9 @@
 </footer>
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
 <script th:src="@{/js/agendamento.js}"></script>
+
 <script th:src="@{/js/pagamento.js}"></script>
 </body>
 </html>

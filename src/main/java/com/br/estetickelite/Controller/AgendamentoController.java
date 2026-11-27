@@ -21,6 +21,7 @@ import java.util.Map;
 import com.br.estetickelite.Model.Veiculo;
 import com.br.estetickelite.Repository.VeiculosRepository;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.util.List;
 
@@ -143,6 +144,30 @@ public class AgendamentoController {
             LocalDate data = LocalDate.parse(dataTexto, formatoData);
 
             LocalTime horario = LocalTime.parse(horarioTexto);
+            List<LocalTime> horariosPermitidos = List.of(
+                    LocalTime.of(8, 0),
+                    LocalTime.of(9, 0),
+                    LocalTime.of(10, 0),
+                    LocalTime.of(11, 0),
+                    LocalTime.of(13, 0),
+                    LocalTime.of(14, 0),
+                    LocalTime.of(15, 0),
+                    LocalTime.of(16, 0),
+                    LocalTime.of(17, 0)
+            );
+
+            if (!horariosPermitidos.contains(horario)) {
+                return "redirect:/agendamento?erro=horario";
+            }
+
+            if (agendamentosService.horarioOcupado(data, horario)) {
+                return "redirect:/agendamento?erro=horario";
+            }
+
+            if (data.equals(LocalDate.now())
+                    && horario.isBefore(LocalTime.now())) {
+                return "redirect:/agendamento?erro=horario";
+            }
 
             if (data.isBefore(LocalDate.now())) {
                 return "redirect:/agendamento?erro=data";
@@ -242,6 +267,76 @@ public class AgendamentoController {
         } catch (NumberFormatException e) {
 
             return "redirect:/login?necessario";
+        }
+
+    }
+    @GetMapping("/agendamento/horarios")
+    @ResponseBody
+    public List<String> consultarHorariosDisponiveis(
+            @RequestParam("data") String dataTexto,
+            HttpSession session) {
+
+        if (session.getAttribute("clienteId") == null) {
+            return List.of();
+        }
+
+        try {
+
+            LocalDate data = LocalDate.parse(dataTexto);
+
+            if (data.isBefore(LocalDate.now())) {
+                return List.of();
+            }
+
+            List<LocalTime> horariosDisponiveis = List.of(
+                    LocalTime.of(8, 0),
+                    LocalTime.of(9, 0),
+                    LocalTime.of(10, 0),
+                    LocalTime.of(11, 0),
+                    LocalTime.of(13, 0),
+                    LocalTime.of(14, 0),
+                    LocalTime.of(15, 0),
+                    LocalTime.of(16, 0),
+                    LocalTime.of(17, 0)
+            );
+
+            List<String> statusOcupados = List.of(
+                    "AGENDADO",
+                    "EM_ANDAMENTO"
+            );
+
+            List<Agendamentos> agendamentosDoDia =
+                    agendamentosService.listarPorDataEStatus(
+                            data,
+                            statusOcupados
+                    );
+
+            List<LocalTime> horariosOcupados =
+                    agendamentosDoDia.stream()
+                            .map(Agendamentos::getHorario)
+                            .toList();
+
+            LocalTime horarioAtual = LocalTime.now();
+
+            return horariosDisponiveis.stream()
+
+                    .filter(horario -> !horariosOcupados.contains(horario))
+
+                    .filter(horario ->
+                            !data.equals(LocalDate.now())
+                                    || horario.isAfter(horarioAtual)
+                    )
+
+                    .map(horario ->
+                            horario.format(
+                                    DateTimeFormatter.ofPattern("HH:mm")
+                            )
+                    )
+
+                    .toList();
+
+        } catch (DateTimeParseException e) {
+            return List.of();
         }
     }
 }

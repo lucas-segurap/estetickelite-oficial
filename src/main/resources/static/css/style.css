@@ -1,3 +1,33 @@
+/* =========================================================
+   ESTETICKELITE - CSS PRINCIPAL
+   Tema: Preto e Dourado
+========================================================= */
+
+
+/* =========================================================
+   1. RESET E VARIÁVEIS
+========================================================= */
+
+:root {
+    --preto: #000000;
+    --preto-secundario: #111111;
+    --preto-card: #161616;
+
+    --cinza: #222222;
+    --cinza-texto: #cccccc;
+    --cinza-borda: #333333;
+
+    --dourado: #d4af37;
+    --dourado-claro: #f0d56a;
+    --dourado-escuro: #b89428;
+
+    --branco: #ffffff;
+
+    --radius: 8px;
+    --radius-card: 15px;
+
+    --transicao: 0.3s ease;
+}
 
 * {
     margin: 0;
@@ -5,31 +35,32 @@
     box-sizing: border-box;
 }
 
-
 html {
     scroll-behavior: smooth;
 }
 
-
 body {
     background-color: var(--preto) !important;
-
     color: var(--branco);
 
-    font-family:
-            Arial,
-            Helvetica,
-            sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
-.header-estetick {
+
+/* =========================================================
+   2. CABEÇALHO
+========================================================= */
+
+header.header-estetick {
     width: 100%;
 
     background:
-            linear-gradient(135deg,
-            #030303,
-            #111111,
-            #050505);
+            linear-gradient(
+                    135deg,
+                    #030303,
+                    #111111,
+                    #050505
+            );
 
     border-bottom:
             1px solid rgba(212, 175, 55, 0.35);
@@ -38,40 +69,36 @@ body {
             0 5px 25px rgba(0, 0, 0, 0.7);
 
     position: relative;
-
     z-index: 1000;
 }
 
-
-
-.header-estetick::after {
+header.header-estetick::after {
     content: "";
 
     display: block;
 
     width: 100%;
-
     height: 2px;
 
     background:
-            linear-gradient(90deg,
-            transparent,
-            var(--dourado),
-            var(--dourado-claro),
-            var(--dourado),
-            transparent);
+            linear-gradient(
+                    90deg,
+                    transparent,
+                    var(--dourado),
+                    var(--dourado-claro),
+                    var(--dourado),
+                    transparent
+            );
 }
 
 
+/* Container principal do cabeçalho */
 
 .header-estetick .header-container {
-
     min-height: 85px;
 
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
 
     gap: 30px;
@@ -80,99 +107,84 @@ body {
 }
 
 
+/* =========================================================
+   3. LOGO
+========================================================= */
 
 .header-estetick .logo-estetick {
-
     display: flex;
-
     align-items: center;
 
     gap: 12px;
 
     text-decoration: none;
 
-    transition:
-            transform 0.3s ease;
+    flex-shrink: 0;
+
+    transition: transform var(--transicao);
 }
 
-
 .header-estetick .logo-estetick:hover {
-
     transform: translateY(-2px);
 }
 
-
-
 .header-estetick .logo-estetick img {
-
     width: 52px;
-
     height: 52px;
 
     object-fit: contain;
 
     filter:
-            drop-shadow(0 0 8px rgba(212, 175, 55, 0.25));
+            drop-shadow(
+                    0 0 8px rgba(212, 175, 55, 0.25)
+            );
 
     transition:
-            transform 0.3s ease,
-            filter 0.3s ease;
+            transform var(--transicao),
+            filter var(--transicao);
 }
 
-
 .header-estetick .logo-estetick:hover img {
-
     transform: scale(1.05);
 
     filter:
-            drop-shadow(0 0 12px rgba(212, 175, 55, 0.45));
+            drop-shadow(
+                    0 0 12px rgba(212, 175, 55, 0.45)
+            );
 }
 
-
-
-.header-estetick .logo-estetick span {
-
+.header-estetick .logo-estetick > span {
     color: var(--branco);
 
     font-size: 22px;
-
     font-weight: bold;
 
     letter-spacing: 1.5px;
-
-    transition:
-            color 0.3s ease;
 }
 
-
-
-.header-estetick .logo-estetick span span {
-
+.header-estetick .logo-estetick > span > span {
     color: var(--dourado);
 }
 
 
+/* =========================================================
+   4. MENU DE NAVEGAÇÃO
+========================================================= */
+
 .header-estetick .nav-estetick {
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
 
     gap: 3px;
 
     margin: 0;
-
     padding: 0;
 
     list-style: none;
 }
 
-
-
 .header-estetick .nav-estetick a {
-
     position: relative;
 
     display: block;
@@ -184,47 +196,34 @@ body {
     text-decoration: none;
 
     font-size: 15px;
-
     font-weight: 500;
 
     border-radius: 6px;
 
     transition:
-            color 0.3s ease,
-            background 0.3s ease;
+            color var(--transicao),
+            background var(--transicao);
 }
 
-
-
 .header-estetick .nav-estetick a:hover {
-
     color: var(--dourado);
 
     background:
             rgba(212, 175, 55, 0.05);
 }
 
-
-
 .header-estetick .nav-estetick a.active {
-
     color: var(--dourado);
-
     font-weight: 600;
 }
 
-
-
 .header-estetick .nav-estetick a::after {
-
     content: "";
 
     position: absolute;
 
     left: 15px;
-
     right: 15px;
-
     bottom: 3px;
 
     height: 2px;
@@ -232,288 +231,272 @@ body {
     border-radius: 10px;
 
     background:
-            linear-gradient(90deg,
-            var(--preto-card),
-            var(--dourado-claro));
+            linear-gradient(
+                    90deg,
+                    var(--preto-card),
+                    var(--dourado-claro)
+            );
 
     transform: scaleX(0);
-
     transform-origin: center;
 
-    transition:
-            transform 0.3s ease;
+    transition: transform var(--transicao);
 }
 
-
-
-.header-estetick .nav-estetick a:hover::after {
-
-    transform: scaleX(1);
-}
-
-
-
+.header-estetick .nav-estetick a:hover::after,
 .header-estetick .nav-estetick a.active::after {
-
     transform: scaleX(1);
 }
 
 
+/* =========================================================
+   5. BOTÕES DO CABEÇALHO
+========================================================= */
 
 .header-estetick .botoes-header {
-
     display: flex;
-
     align-items: center;
+    justify-content: center;
 
     gap: 10px;
+
+    flex-shrink: 0;
 }
 
 
+/* Formulário do logout */
 
-.header-estetick .botoes-header a {
+.header-estetick .botoes-header .form-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    padding:
-            10px 18px;
+    margin: 0;
+    padding: 0;
+
+    border: none;
+
+    flex: 0 0 auto;
+}
+
+
+/* Estilo comum */
+
+.header-estetick .botoes-header .btn-cadastrar,
+.header-estetick .botoes-header .btn-agendar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 45px;
+    min-height: 45px;
+
+    padding: 0 18px;
 
     border-radius: 7px;
 
-    text-decoration: none;
-
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 14px;
-
     font-weight: bold;
 
-    transition:
-            all 0.3s ease;
+    line-height: normal;
+    text-align: center;
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition: all var(--transicao);
 }
 
 
-.header-estetick .btn-cadastrar {
+/* Botão cadastrar */
+
+.header-estetick .botoes-header .btn-cadastrar {
+    width: 145px;
+    min-width: 145px;
 
     color: var(--dourado);
 
-    background:
-            transparent;
+    background: transparent;
 
-    border:
-            1px solid var(--dourado);
+    border: 1px solid var(--dourado);
 }
 
+.header-estetick .botoes-header .btn-cadastrar:hover {
+    color: #080808;
 
-.header-estetick .btn-cadastrar:hover {
+    background: var(--dourado);
 
-    background:
-            var(--dourado);
+    border-color: var(--dourado);
 
-    color:
-            #080808;
-
-    transform:
-            translateY(-2px);
+    transform: translateY(-2px);
 
     box-shadow:
-            0 6px 18px rgba(212, 175, 55, 0.2);
+            0 6px 18px rgba(212, 175, 55, 0.20);
 }
 
 
-.header-estetick .btn-agendar {
+/* Botão dourado */
+
+.header-estetick .botoes-header .btn-agendar {
+    width: 155px;
+    min-width: 155px;
+    max-width: 155px;
+
+    color: #080808;
 
     background:
-            linear-gradient(135deg,
-            var(--dourado),
-            #b89428);
+            linear-gradient(
+                    135deg,
+                    var(--dourado),
+                    var(--dourado-escuro)
+            );
 
-    color:
-            #080808;
-
-    border:
-            1px solid var(--dourado);
+    border: 1px solid var(--dourado);
 
     box-shadow:
             0 4px 12px rgba(212, 175, 55, 0.12);
 }
 
 
-.header-estetick .btn-agendar:hover {
+/* Correção específica para button */
+
+.header-estetick .botoes-header button.btn-agendar {
+    appearance: none;
+    -webkit-appearance: none;
+
+    margin: 0;
+    padding: 0 15px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+
+    line-height: normal;
+}
+
+
+/* Hover dourado */
+
+.header-estetick .botoes-header .btn-agendar:hover {
+    color: #000000;
 
     background:
-            linear-gradient(135deg,
-            var(--dourado-claro),
-            var(--dourado));
+            linear-gradient(
+                    135deg,
+                    var(--dourado-claro),
+                    var(--dourado)
+            );
 
-    color:
-            #000000;
+    border-color: var(--dourado-claro);
 
-    border-color:
-            var(--dourado-claro);
-
-    transform:
-            translateY(-2px);
+    transform: translateY(-2px);
 
     box-shadow:
             0 8px 22px rgba(212, 175, 55, 0.25);
 }
 
 
+/* Efeito de clique */
+
+.header-estetick .botoes-header .btn-agendar:active,
+.header-estetick .botoes-header .btn-cadastrar:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   6. RESPONSIVIDADE DO CABEÇALHO
+========================================================= */
+
 @media (max-width: 1000px) {
 
     .header-estetick .header-container {
-
         flex-wrap: wrap;
-
         justify-content: center;
 
-        padding:
-                20px;
+        padding: 20px;
     }
-
 
     .header-estetick .logo-estetick {
-
         width: 100%;
-
         justify-content: center;
     }
-
 
     .header-estetick .nav-estetick {
-
         flex-wrap: wrap;
-
         justify-content: center;
     }
-
 
     .header-estetick .botoes-header {
-
         justify-content: center;
+        flex-wrap: wrap;
     }
 }
-
 
 @media (max-width: 600px) {
 
     .header-estetick .header-container {
-
         gap: 18px;
 
-        padding:
-                20px 10px;
+        padding: 20px 10px;
     }
 
-
     .header-estetick .logo-estetick img {
-
         width: 45px;
-
         height: 45px;
     }
 
-
-    .header-estetick .logo-estetick span {
-
+    .header-estetick .logo-estetick > span {
         font-size: 19px;
-
         letter-spacing: 1px;
     }
 
-
     .header-estetick .nav-estetick {
-
         width: 100%;
 
         gap: 2px;
-    }
 
-
-    .header-estetick .nav-estetick a {
-
-        padding:
-                8px 10px;
-
-        font-size: 14px;
-    }
-
-
-    .header-estetick .botoes-header {
-
-        width: 100%;
-
+        flex-wrap: wrap;
         justify-content: center;
     }
 
-
-    .header-estetick .botoes-header a {
-
-        flex: 1;
-
-        max-width: 160px;
-
-        text-align: center;
-
-        padding:
-                10px 12px;
+    .header-estetick .nav-estetick a {
+        padding: 8px 10px;
+        font-size: 14px;
     }
 
-}
+    .header-estetick .botoes-header {
+        width: 100%;
 
-:root {
-    --preto: #000000;
-    --preto-secundario: #111111;
-    --preto-card: #161616;
+        gap: 10px;
 
-    --cinza: #222222;
-    --cinza-texto: #cccccc;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 
-    --dourado: #d4af37;
-    --dourado-claro: #f0d56a;
+    .header-estetick .botoes-header .btn-cadastrar {
+        width: 155px;
+        min-width: 155px;
+    }
 
-    --branco: #ffffff;
-}
+    .header-estetick .botoes-header .btn-agendar {
+        width: 155px;
+        min-width: 155px;
+        max-width: 155px;
+    }
 
-
-
-
-header {
-    width: 100%;
-
-    background:
-            linear-gradient(135deg,
-            #030303,
-            #151515,
-            #050505);
-
-    border-bottom:
-            1px solid rgba(212, 175, 55, 0.45);
-
-    box-shadow:
-            0 5px 25px rgba(0, 0, 0, 0.7);
-
-    position: relative;
-
-    z-index: 1000;
+    .header-estetick .botoes-header .form-logout {
+        width: auto;
+    }
 }
 
 
-header::after {
-    content: "";
-
-    display: block;
-
-    width: 100%;
-
-    height: 2px;
-
-    background:
-            linear-gradient(90deg,
-            transparent,
-            var(--dourado),
-            var(--dourado-claro),
-            var(--dourado),
-            transparent);
-}
-
+/* =========================================================
+   7. ESTRUTURA GERAL
+========================================================= */
 
 main {
     width: 100%;
@@ -521,50 +504,50 @@ main {
     min-height: 80vh;
 
     padding-top: 50px;
-
     padding-bottom: 70px;
 
     background:
-            radial-gradient(circle at 50% 0%,
-            #292929 0%,
-            #141414 25%,
-            #080808 65%,
-            #050505 100%);
+            radial-gradient(
+                    circle at 50% 0%,
+                    #292929 0%,
+                    #141414 25%,
+                    #080808 65%,
+                    #050505 100%
+            );
 }
 
 
+/* =========================================================
+   8. CONTAINER PRINCIPAL / HOME
+========================================================= */
 
 .container-img {
     width: calc(100% - 30px);
-
     max-width: 1200px;
 
     margin: 0 auto 70px;
-
     padding: 50px 30px;
 
     text-align: center;
 
     background:
-            linear-gradient(145deg,
-            #151515,
-            #090909);
+            linear-gradient(
+                    145deg,
+                    #151515,
+                    #090909
+            );
 
-    border:
-            1px solid #292929;
-
+    border: 1px solid #292929;
     border-radius: 20px;
 
     box-shadow:
             0 15px 45px rgba(0, 0, 0, 0.6);
 }
 
-
 .container-img h1 {
     color: var(--dourado);
 
     font-size: 2.5rem;
-
     font-weight: bold;
 
     margin-bottom: 25px;
@@ -572,7 +555,6 @@ main {
     text-shadow:
             0 0 15px rgba(212, 175, 55, 0.15);
 }
-
 
 .container-img p {
     max-width: 1000px;
@@ -582,87 +564,55 @@ main {
     color: var(--cinza-texto);
 
     line-height: 1.8;
-
     font-size: 1rem;
 }
 
 
+/* =========================================================
+   9. TÍTULOS E TEXTOS
+========================================================= */
 
 main h2 {
     color: var(--dourado) !important;
 
     font-weight: bold;
-
     font-size: 2.2rem;
 
     text-shadow:
             0 0 15px rgba(212, 175, 55, 0.15);
 }
 
-
 main .text-center p {
     color: var(--cinza-texto);
 }
 
 
+/* =========================================================
+   10. CARDS
+========================================================= */
+
 .servicos {
     max-width: 1200px;
 }
 
-
 .card {
     width: 100%;
-
-    height: 100%;
-
-    display: flex;
-
-    flex-direction: column;
-
-    background:
-            linear-gradient(145deg,
-            #181818,
-            #0d0d0d) !important;
-
-    color: var(--branco);
-
-    border:
-            1px solid #292929 !important;
-
-    border-radius: 15px !important;
-
-    overflow: hidden;
-
-    box-shadow:
-            0 8px 25px rgba(0, 0, 0, 0.45);
-
-    transition:
-            transform 0.3s ease,
-            box-shadow 0.3s ease,
-            border-color 0.3s ease;
-}
-
-
-.card {
-    width: 100%;
-
     height: 520px;
 
     display: flex;
-
     flex-direction: column;
 
     background:
-            linear-gradient(145deg,
-            #181818,
-            #0d0d0d) !important;
+            linear-gradient(
+                    145deg,
+                    #181818,
+                    #0d0d0d
+            ) !important;
 
     color: var(--branco);
 
-    border:
-            1px solid #292929 !important;
-
-    border-radius: 15px !important;
+    border: 1px solid #292929 !important;
+    border-radius: var(--radius-card) !important;
 
     overflow: hidden;
 
@@ -670,14 +620,12 @@ main .text-center p {
             0 8px 25px rgba(0, 0, 0, 0.45);
 
     transition:
-            transform 0.3s ease,
-            box-shadow 0.3s ease,
-            border-color 0.3s ease;
+            transform var(--transicao),
+            box-shadow var(--transicao),
+            border-color var(--transicao);
 }
 
-
 .card:hover {
-
     transform: translateY(-8px);
 
     border-color:
@@ -685,43 +633,37 @@ main .text-center p {
 
     box-shadow:
             0 15px 35px rgba(0, 0, 0, 0.7),
-
             0 0 20px rgba(212, 175, 55, 0.08);
 }
 
 
-.card-img-top {
+/* Imagens dos cards */
 
+.card-img-top {
     display: block;
 
     width: 100%;
-
     height: 220px;
-
     min-height: 220px;
 
     object-fit: cover;
 
     flex-shrink: 0;
 
-    transition:
-            transform 0.4s ease;
+    transition: transform 0.4s ease;
 }
 
-
 .card:hover .card-img-top {
-
     transform: scale(1.04);
 }
 
 
-.card-body {
+/* Corpo */
 
+.card-body {
     padding: 25px;
 
     display: flex;
-
-
     flex-direction: column;
 
     flex: 1;
@@ -729,14 +671,10 @@ main .text-center p {
     min-height: 0;
 }
 
-
 .card-title {
-
-    color:
-            var(--dourado) !important;
+    color: var(--dourado) !important;
 
     font-size: 1.2rem;
-
     font-weight: bold;
 
     margin-bottom: 1px;
@@ -744,150 +682,100 @@ main .text-center p {
     min-height: 40px;
 
     display: flex;
-
     align-items: flex-start;
 }
 
-
 .card-text {
-
-    color:
-            var(--cinza-texto) !important;
+    color: var(--cinza-texto) !important;
 
     line-height: 1.6;
-
     font-size: 0.95rem;
 
     flex: 1;
 
     margin-bottom: 10px;
+
     max-width: 320px;
 }
 
-
 .card h4 {
-
-    color:
-            var(--dourado) !important;
+    color: var(--dourado) !important;
 
     font-weight: bold;
 
     margin-top: auto;
-
     margin-bottom: 20px;
 }
 
-
 .card .btn {
-
     margin-top: auto;
-
     width: 100%;
 }
 
+
+/* Cards de serviço */
 
 .card-servico .card-text {
     min-height: 40px;
     margin-bottom: 0;
 }
 
-.btn-primary {
 
-    background:
-            linear-gradient(135deg,
-            var(--dourado),
-            #b89428) !important;
+/* Card premium */
 
-    border:
-            none !important;
+.combo-premium {
+    border: 2px solid var(--dourado);
 
-    color:
-            #080808 !important;
-
-    font-weight: bold;
-
-    padding:
-            11px 20px;
-
-    border-radius: 8px;
-
-    transition:
-            all 0.3s ease;
+    box-shadow:
+            0 10px 35px rgba(212, 175, 55, 0.12);
 }
 
 
-.btn-primary:hover {
+/* =========================================================
+   11. BOTÕES BOOTSTRAP
+========================================================= */
 
+.btn-primary {
     background:
-            linear-gradient(135deg,
-            var(--dourado-claro),
-            var(--dourado)) !important;
+            linear-gradient(
+                    135deg,
+                    var(--dourado),
+                    var(--dourado-escuro)
+            ) !important;
 
-    color:
-            #000000 !important;
+    border: none !important;
 
-    transform:
-            translateY(-2px);
+    color: #080808 !important;
+
+    font-weight: bold;
+
+    padding: 11px 20px;
+
+    border-radius: var(--radius);
+
+    transition: all var(--transicao);
+}
+
+.btn-primary:hover {
+    background:
+            linear-gradient(
+                    135deg,
+                    var(--dourado-claro),
+                    var(--dourado)
+            ) !important;
+
+    color: #000000 !important;
+
+    transform: translateY(-2px);
 
     box-shadow:
             0 7px 20px rgba(212, 175, 55, 0.25);
 }
 
 
-@media (max-width: 768px) {
-
-    .card {
-
-        height: 500px;
-
-    }
-
-
-    .card-img-top {
-
-        height: 210px;
-
-        min-height: 210px;
-
-    }
-
-}
-
-
-@media (max-width: 480px) {
-
-    .card {
-
-        height: 480px;
-
-    }
-
-
-    .card-img-top {
-
-        height: 200px;
-
-        min-height: 200px;
-
-    }
-
-
-    .card-body {
-
-        padding: 20px;
-
-    }
-
-}
-
-.combo-premium {
-    border:
-            2px solid var(--dourado);
-
-    box-shadow:
-            0 10px 35px rgba(212, 175, 55, 0.12);
-}
-
+/* =========================================================
+   12. CARDS DE PACOTES
+========================================================= */
 
 .container.py-5 .card h3 {
     color: var(--branco);
@@ -897,19 +785,58 @@ main .text-center p {
     margin: 15px 0;
 }
 
-
 .container.py-5 .card h4 {
     font-size: 1.4rem;
 }
+
+
+/* =========================================================
+   13. RESPONSIVIDADE DOS CARDS
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .card {
+        height: 500px;
+    }
+
+    .card-img-top {
+        height: 210px;
+        min-height: 210px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .card {
+        height: 480px;
+    }
+
+    .card-img-top {
+        height: 200px;
+        min-height: 200px;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+}
+
+
+/* =========================================================
+   14. RODAPÉ
+========================================================= */
 
 footer {
     width: 100%;
 
     background:
-            linear-gradient(135deg,
-            #030303,
-            #121212,
-            #030303);
+            linear-gradient(
+                    135deg,
+                    #030303,
+                    #121212,
+                    #030303
+            );
 
     color: var(--branco);
 
@@ -924,144 +851,37 @@ footer {
     padding: 35px 0;
 }
 
-
 footer::before {
     content: "";
 
     display: block;
 
     width: 100%;
-
     height: 2px;
 
     position: absolute;
-
     top: 0;
-
     left: 0;
 
     background:
-            linear-gradient(90deg,
-            transparent,
-            var(--dourado),
-            var(--dourado-claro),
-            var(--dourado),
-            transparent);
+            linear-gradient(
+                    90deg,
+                    transparent,
+                    var(--dourado),
+                    var(--dourado-claro),
+                    var(--dourado),
+                    transparent
+            );
 }
 
 
-@media (max-width: 992px) {
-
-    .imagemelite {
-        height: 400px;
-    }
-
-}
-
-
-@media (max-width: 768px) {
-
-    main {
-        padding-top: 30px;
-
-        padding-bottom: 50px;
-    }
-
-
-    .container-img {
-        margin:
-                0 15px 45px;
-
-        width:
-                calc(100% - 30px);
-
-        padding:
-                35px 20px;
-
-        border-radius: 15px;
-    }
-
-
-    .container-img h1 {
-        font-size: 1.9rem;
-    }
-
-
-    .container-img p {
-        font-size: 0.9rem;
-
-        line-height: 1.7;
-    }
-
-
-    .imagemelite {
-        height: 300px;
-    }
-
-
-    main h2 {
-        font-size: 1.8rem;
-    }
-
-
-    .card-img-top {
-        height: 210px;
-    }
-
-}
-
-
-@media (max-width: 480px) {
-
-    .container-img {
-        margin:
-                0 10px 40px;
-
-        width:
-                calc(100% - 20px);
-
-        padding:
-                30px 15px;
-    }
-
-
-    .container-img h1 {
-        font-size: 1.6rem;
-    }
-
-
-    .imagemelite {
-        height: 230px;
-    }
-
-
-    .card-body {
-        padding: 20px;
-    }
-
-
-    .card-title {
-        font-size: 1.1rem;
-
-        min-height: auto;
-    }
-
-
-    .card-text {
-        font-size: 0.9rem;
-    }
-
-
-    .btn-primary {
-        width: 100%;
-    }
-
-}
-
+/* Rodapé personalizado */
 
 .footer-estetick {
     background-color: #000000;
+
     border-top: 1px solid #2b2b2b;
+
     color: #ffffff;
 }
 
@@ -1071,14 +891,17 @@ footer::before {
 
 .footer-estetick .logo-footer {
     text-decoration: none;
+
     color: #ffffff;
+
     font-size: 20px;
     font-weight: bold;
+
     letter-spacing: 1px;
 }
 
 .footer-estetick .logo-footer span {
-    color: #d4af37;
+    color: var(--dourado);
 }
 
 .footer-estetick .copyright {
@@ -1088,98 +911,107 @@ footer::before {
 
 .footer-estetick .nav-link {
     color: #999999 !important;
-    transition: 0.3s;
+
+    transition: var(--transicao);
+
     font-size: 14px;
 }
 
 .footer-estetick .nav-link:hover {
-    color: #d4af37 !important;
+    color: var(--dourado) !important;
 }
 
 .footer-estetick .linha-dourada {
-    border-top: 1px solid #d4af37;
-
+    border-top: 1px solid var(--dourado);
 }
+
+
+/* =========================================================
+   15. IMAGENS
+========================================================= */
 
 .card-img {
-    grid-area: 500 px;
     height: 500px;
-    border: #ffffff 2px solid;
+    border: 2px solid #ffffff;
 }
 
-@media (max-width: 768px) {
-    .footer-estetick .footer-container {
-        text-align: center;
-    }
-
-    .footer-estetick .nav {
-        justify-content: center !important;
-        margin-top: 15px;
-    }
+.imagemelite {
+    height: 400px;
 }
+
+
+/* =========================================================
+   16. BOTÃO ADMINISTRATIVO
+========================================================= */
 
 .btn-admin {
-    color: #555;
+    color: #555555;
+
     text-decoration: none;
+
     font-size: 11px;
+
     opacity: 0.5;
-    transition: 0.3s;
+
+    transition: var(--transicao);
 }
 
 .btn-admin:hover {
-    color: #d4af37;
-    opacity: 1;}
-
-.seletor-padrao-placa {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 12px;
+    color: var(--dourado);
+    opacity: 1;
 }
 
 
+/* =========================================================
+   17. SELETOR DE MODELO DE PLACA
+========================================================= */
+
+.seletor-padrao-placa {
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
 .btn-padrao-placa {
     flex: 1;
+
     padding: 11px 15px;
 
-    background-color: #161616;
-    color: #cccccc;
+    background-color: var(--preto-card);
+    color: var(--cinza-texto);
 
-    border: 1px solid #333333;
-    border-radius: 8px;
+    border: 1px solid var(--cinza-borda);
+    border-radius: var(--radius);
 
     font-size: 14px;
     font-weight: 600;
 
     cursor: pointer;
 
-    transition: 0.3s;
+    transition: var(--transicao);
 }
-
 
 .btn-padrao-placa:hover {
-    border-color: #d4af37;
-    color: #f0d56a;
+    border-color: var(--dourado);
+    color: var(--dourado-claro);
 }
 
-
 .btn-padrao-placa.ativa {
-    background-color: #d4af37;
+    background-color: var(--dourado);
+
     color: #080808;
 
-    border-color: #d4af37;
+    border-color: var(--dourado);
 
     font-weight: bold;
 }
 
 
-@media (max-width: 480px) {
-
-    .seletor-padrao-placa {
-        flex-direction: column;
-    }
-}
-
-
+/* =========================================================
+   18. FORMULÁRIO DE CADASTRO
+========================================================= */
 
 .cadastro-main {
     display: flex;
@@ -1222,11 +1054,13 @@ footer::before {
             0 0 20px rgba(212, 175, 55, 0.05);
 }
 
+
+/* Texto de introdução */
+
 .cadastro .eyebrow {
     color: var(--dourado);
 
     font-size: 13px;
-
     font-weight: bold;
 
     letter-spacing: 3px;
@@ -1238,7 +1072,6 @@ footer::before {
     color: var(--dourado-claro);
 
     font-size: 30px;
-
     font-weight: bold;
 
     margin-bottom: 15px;
@@ -1248,13 +1081,13 @@ footer::before {
     color: var(--cinza-texto);
 
     font-size: 15px;
-
     line-height: 1.7;
 
     margin-bottom: 30px;
 }
 
 
+/* Labels */
 
 .cadastro .form-label {
     color: #e5e5e5;
@@ -1265,6 +1098,7 @@ footer::before {
 }
 
 
+/* Campos */
 
 .cadastro .form-control {
     background-color: #111111;
@@ -1273,11 +1107,11 @@ footer::before {
 
     border: 1px solid #333333;
 
-    border-radius: 8px;
+    border-radius: var(--radius);
 
     padding: 12px 14px;
 
-    transition: 0.3s;
+    transition: var(--transicao);
 }
 
 .cadastro .form-control:focus {
@@ -1296,6 +1130,8 @@ footer::before {
 }
 
 
+/* Opções de placa */
+
 .placa-opcoes {
     display: flex;
 
@@ -1309,19 +1145,19 @@ footer::before {
 
     padding: 12px;
 
-    background-color: #161616;
+    background-color: var(--preto-card);
 
-    color: #cccccc;
+    color: var(--cinza-texto);
 
-    border: 1px solid #333333;
+    border: 1px solid var(--cinza-borda);
 
-    border-radius: 8px;
+    border-radius: var(--radius);
 
     font-weight: 600;
 
     cursor: pointer;
 
-    transition: 0.3s;
+    transition: var(--transicao);
 }
 
 .placa-opcao:hover {
@@ -1335,7 +1171,7 @@ footer::before {
             linear-gradient(
                     135deg,
                     var(--dourado),
-                    #b89428
+                    var(--dourado-escuro)
             );
 
     color: #080808;
@@ -1346,6 +1182,7 @@ footer::before {
 }
 
 
+/* Texto de ajuda */
 
 .veiculo-ajuda {
     display: block;
@@ -1356,6 +1193,9 @@ footer::before {
 
     font-size: 12px;
 }
+
+
+/* Erros */
 
 .field-error {
     display: block;
@@ -1368,8 +1208,14 @@ footer::before {
 }
 
 
+/* Botão principal */
+
 .btn-estetick {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
 
     padding: 13px 20px;
 
@@ -1377,20 +1223,22 @@ footer::before {
             linear-gradient(
                     135deg,
                     var(--dourado),
-                    #b89428
+                    var(--dourado-escuro)
             );
 
     color: #080808;
 
     border: 1px solid var(--dourado);
 
-    border-radius: 8px;
+    border-radius: var(--radius);
 
     font-weight: bold;
 
     text-decoration: none;
 
-    transition: 0.3s;
+    cursor: pointer;
+
+    transition: var(--transicao);
 }
 
 .btn-estetick:hover {
@@ -1410,9 +1258,14 @@ footer::before {
 }
 
 
+/* Botão secundário do cadastro */
 
 .cadastro .btn-cadastrar {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
 
     padding: 12px 20px;
 
@@ -1422,13 +1275,13 @@ footer::before {
 
     border: 1px solid var(--dourado);
 
-    border-radius: 8px;
+    border-radius: var(--radius);
 
     font-weight: bold;
 
     text-decoration: none;
 
-    transition: 0.3s;
+    transition: var(--transicao);
 }
 
 .cadastro .btn-cadastrar:hover {
@@ -1440,12 +1293,74 @@ footer::before {
 }
 
 
+/* Alertas */
+
 .cadastro .alert {
-    border-radius: 8px;
+    border-radius: var(--radius);
 
     margin-bottom: 20px;
 }
 
+
+/* =========================================================
+   19. RESPONSIVIDADE GERAL
+========================================================= */
+
+@media (max-width: 992px) {
+
+    .imagemelite {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    main {
+        padding-top: 30px;
+        padding-bottom: 50px;
+    }
+
+    .container-img {
+        margin: 0 15px 45px;
+
+        width: calc(100% - 30px);
+
+        padding: 35px 20px;
+
+        border-radius: 15px;
+    }
+
+    .container-img h1 {
+        font-size: 1.9rem;
+    }
+
+    .container-img p {
+        font-size: 0.9rem;
+        line-height: 1.7;
+    }
+
+    .imagemelite {
+        height: 300px;
+    }
+
+    main h2 {
+        font-size: 1.8rem;
+    }
+
+    .card-img-top {
+        height: 210px;
+    }
+
+    .footer-estetick .footer-container {
+        text-align: center;
+    }
+
+    .footer-estetick .nav {
+        justify-content: center !important;
+
+        margin-top: 15px;
+    }
+}
 
 @media (max-width: 600px) {
 
@@ -1477,29 +1392,43 @@ footer::before {
         font-size: 13px;
     }
 
-}
-.botoes-header form {
-    margin: 0;
-    padding: 0;
-    display: inline;
-    border: none;
+    .seletor-padrao-placa {
+        flex-direction: column;
+    }
 }
 
+@media (max-width: 480px) {
 
-.botoes-header button.btn-agendar {
-    appearance: none;
-    -webkit-appearance: none;
-    background: inherit;
-    color: inherit;
-    border: inherit;
-    border-radius: inherit;
-    padding: inherit;
-    margin: inherit;
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    letter-spacing: inherit;
-    text-decoration: inherit;
-    line-height: inherit;
-    cursor: pointer;
+    .container-img {
+        margin: 0 10px 40px;
+
+        width: calc(100% - 20px);
+
+        padding: 30px 15px;
+    }
+
+    .container-img h1 {
+        font-size: 1.6rem;
+    }
+
+    .imagemelite {
+        height: 230px;
+    }
+
+    .card-body {
+        padding: 20px;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+        min-height: auto;
+    }
+
+    .card-text {
+        font-size: 0.9rem;
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
 }

@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-
+import java.time.LocalDate;
 @Service
 public class AgendamentosService {
 
@@ -81,7 +81,26 @@ public class AgendamentosService {
 
         agendamentosRepository.deleteById(id);
     }
+    public List<Agendamentos> listarPorDataEStatus(
+            LocalDate data,
+            List<String> status) {
 
+        return agendamentosRepository.findByDataAndStatusIn(
+                data,
+                status
+        );
+    }
+    public boolean horarioOcupado(
+            LocalDate data,
+            java.time.LocalTime horario) {
+
+        return agendamentosRepository
+                .existsByDataAndHorarioAndStatusIn(
+                        data,
+                        horario,
+                        List.of("AGENDADO", "EM_ANDAMENTO")
+                );
+    }
     private Agendamentos obterAgendamento(Long id) {
         return agendamentosRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException(
