@@ -432,3 +432,215 @@ button:focus-visible {
         animation-iteration-count: 1 !important;
     }
 }
+/* ============================= */
+/* PÁGINA DE MENSAGENS          */
+/* ============================= */
+
+.container.painel-admin {
+    width: 90%;
+    max-width: 1400px;
+    margin: 50px auto;
+}
+
+/* Cabeçalho */
+
+.titulo-admin {
+    margin-bottom: 35px;
+    padding: 30px;
+
+    background: linear-gradient(
+            145deg,
+            var(--cinza-card),
+            var(--preto-secundario)
+    );
+
+    border: 1px solid var(--cinza-borda);
+    border-left: 4px solid var(--dourado);
+    border-radius: 10px;
+
+    box-shadow: var(--sombra);
+}
+
+.admin-tag {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--dourado);
+
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.titulo-admin h1 {
+    margin-bottom: 10px;
+
+    color: var(--dourado);
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.titulo-admin p {
+    margin-bottom: 20px;
+
+    color: var(--cinza-texto);
+    font-size: 15px;
+}
+
+/* Botão voltar */
+
+.titulo-admin > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 18px;
+
+    background: transparent;
+    color: var(--dourado);
+
+    border: 1px solid var(--dourado);
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: var(--transicao);
+}
+
+.titulo-admin > a:hover {
+    background: var(--dourado);
+    color: var(--preto);
+
+    transform: translateY(-2px);
+}
+
+/* Seção */
+
+.secao-admin {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Mensagens */
+
+.item-agendamento {
+    min-width: 0;
+    padding: 25px;
+
+    background: linear-gradient(
+            145deg,
+            #191919,
+            #101010
+    );
+
+    border: 1px solid var(--cinza-borda);
+    border-left: 4px solid var(--dourado);
+    border-radius: 10px;
+
+    box-shadow: var(--sombra);
+
+    transition: var(--transicao);
+}
+
+.item-agendamento:hover {
+    border-color: rgba(212, 175, 55, 0.7);
+    transform: translateY(-3px);
+}
+
+.item-agendamento h3 {
+    margin-bottom: 18px;
+
+    color: var(--dourado);
+    font-size: 21px;
+    font-weight: 800;
+
+    overflow-wrap: anywhere;
+}
+
+.item-agendamento p {
+    margin-bottom: 12px;
+
+    color: var(--cinza-texto);
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+}
+
+.item-agendamento p strong {
+    color: var(--branco);
+}
+
+.item-agendamento p:last-child {
+    margin-bottom: 0;
+}
+
+/* Texto da mensagem */
+
+.item-agendamento p:nth-of-type(3) {
+    margin-top: 18px;
+}
+
+.item-agendamento p:nth-of-type(4) {
+    padding: 18px;
+
+    background: var(--preto-secundario);
+
+    border: 1px solid var(--cinza-borda);
+    border-radius: 6px;
+
+    color: var(--branco);
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+}
+
+/* Nenhuma mensagem */
+
+.secao-admin > div:first-child {
+    grid-column: 1 / -1;
+
+    padding: 50px 25px;
+
+    background: var(--preto-secundario);
+
+    border: 1px dashed var(--dourado);
+    border-radius: 10px;
+
+    text-align: center;
+    color: var(--cinza-texto);
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+    .secao-admin {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .container.painel-admin {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    .titulo-admin {
+        padding: 22px 18px;
+    }
+
+    .titulo-admin h1 {
+        font-size: 25px;
+    }
+
+    .item-agendamento {
+        padding: 20px 16px;
+    }
+}
