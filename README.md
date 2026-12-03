@@ -1,220 +1,317 @@
-# 🚗 EstetickElite
+# 🚘 ESTETICKELITE
+### Sistema de Gerenciamento de Estética Automotiva
 
-### Sistema Web de Gerenciamento para Estética Automotiva
-
-![Java](https://img.shields.io/badge/Java-Spring%20Boot-orange)
-![MySQL](https://img.shields.io/badge/Database-MySQL-blue)
-![HTML5](https://img.shields.io/badge/Frontend-HTML5-orange)
-![CSS3](https://img.shields.io/badge/Frontend-CSS3-blue)
-![Bootstrap](https://img.shields.io/badge/Framework-Bootstrap%205-purple)
-![Status](https://img.shields.io/badge/Status-Em%20Desenvolvimento-yellow)
+<p align="center">
+  <strong>Organização, tecnologia e excelência no cuidado automotivo.</strong>
+</p>
 
 ---
 
-## 📌 Sobre o projeto
+## 📌 Sobre o Projeto
 
-O **EstetickElite** é um sistema web desenvolvido como Trabalho de Conclusão de Curso (TCC), com o objetivo de modernizar e facilitar o gerenciamento de uma empresa de estética automotiva.
+O **EstetickElite** é um sistema web desenvolvido com o objetivo de informatizar e otimizar o gerenciamento de uma empresa de estética automotiva.
 
-A aplicação busca oferecer uma solução tecnológica para organizar os processos administrativos e o atendimento aos clientes, permitindo o gerenciamento de cadastros, veículos, serviços e agendamentos.
+A aplicação foi projetada para centralizar informações de clientes, veículos, serviços e agendamentos em um único ambiente, facilitando o controle administrativo e a organização dos atendimentos.
 
-O projeto foi desenvolvido utilizando Java com Spring Boot, integração com banco de dados MySQL e interface web construída com Thymeleaf, HTML, CSS e Bootstrap.
+O sistema possui uma interface intuitiva, uma área administrativa e funcionalidades voltadas tanto para os clientes quanto para os responsáveis pelo estabelecimento.
 
-## 🎯 Objetivo geral
+Este projeto faz parte do Trabalho de Conclusão de Curso (TCC) do curso Técnico em Desenvolvimento de Sistemas do SENAI Mairinque.
 
-Desenvolver um sistema web capaz de auxiliar na administração de uma empresa de estética automotiva, proporcionando maior organização, praticidade e eficiência nos processos de atendimento e gerenciamento.
+## 🎯 Objetivos
+
+- Centralizar as informações dos clientes e seus veículos.
+- Facilitar o gerenciamento dos agendamentos.
+- Organizar os serviços oferecidos pela estética automotiva.
+- Permitir o acompanhamento dos atendimentos.
+- Disponibilizar uma área administrativa para gerenciamento do estabelecimento.
+- Melhorar a organização e a eficiência dos processos internos.
 
 ## ⚙️ Funcionalidades
 
-### 👤 Área do cliente
+### 👤 Área do Cliente
+
 - Cadastro de clientes.
 - Login e autenticação.
 - Cadastro e gerenciamento de veículos.
-- Visualização dos serviços disponíveis.
+- Vinculação de veículos aos respectivos proprietários.
+- Consulta dos serviços oferecidos.
 - Realização de agendamentos.
-- Seleção de serviços.
+- Seleção de veículos, serviços, datas e horários.
 - Escolha da forma de pagamento.
+- Consulta das informações relacionadas aos atendimentos.
 
-### 🛠️ Área administrativa
-- Acesso administrativo.
-- Painel de gerenciamento.
-- Visualização dos agendamentos.
-- Gerenciamento das informações dos clientes.
-- Acompanhamento dos serviços agendados.
-- Visualização de dados administrativos por meio de gráficos.
+### 🔐 Área Administrativa
 
-### 🚘 Serviços automotivos
-- Lavagem técnica.
-- Combos de estética automotiva.
-- Serviços personalizados.
-- Apresentação dos serviços e respectivos valores.
+- Acesso administrativo restrito.
+- Gerenciamento de clientes.
+- Gerenciamento de veículos.
+- Gerenciamento de agendamentos.
+- Acompanhamento dos atendimentos.
+- Atualização do status dos agendamentos.
+- Visualização de indicadores administrativos.
+- Recebimento e consulta de mensagens enviadas pelo formulário de contato.
 
-## 💻 Tecnologias utilizadas
+### 📅 Gerenciamento de Agendamentos
 
-| Tecnologia | Aplicação |
+Os agendamentos são organizados por meio de informações como:
+
+- Cliente responsável.
+- Veículo selecionado.
+- Serviço contratado.
+- Data do atendimento.
+- Horário escolhido.
+- Forma de pagamento.
+- Observações.
+- Status do agendamento.
+
+Os status utilizados no gerenciamento são:
+
+- `AGENDADO`
+- `EM_ANDAMENTO`
+- `CONCLUIDO`
+- `CANCELADO`
+
+## 🛠️ Tecnologias Utilizadas
+
+O desenvolvimento do EstetickElite utiliza tecnologias voltadas à construção de aplicações web, processamento de informações e armazenamento de dados.
+
+### Back-End
+
+- **Java 25** — Linguagem de programação utilizada na implementação da aplicação.
+- **Spring Boot 4.1.1** — Framework utilizado na estruturação do sistema.
+- **Spring Data JPA** — Responsável pela integração e persistência dos dados.
+- **Hibernate** — Mapeamento objeto-relacional.
+- **BCrypt** — Criptografia de senhas por meio de hash.
+
+### Front-End
+
+- **HTML5** — Estruturação das páginas.
+- **CSS3** — Estilização e identidade visual.
+- **JavaScript** — Interatividade e funcionalidades dinâmicas.
+- **Bootstrap 5.3.8** — Componentes e recursos para construção de interfaces responsivas.
+- **Thymeleaf** — Integração entre o Back-End e as páginas HTML.
+
+### Banco de Dados
+
+- **MySQL 8.0.46** — Sistema de gerenciamento de banco de dados relacional.
+- **MySQL Workbench** — Ferramenta utilizada para administração e consulta do banco de dados.
+
+### Ferramentas de Desenvolvimento
+
+- IntelliJ IDEA
+- Apache Maven
+- Git
+- GitHub
+
+## 🏗️ Arquitetura do Sistema
+
+O projeto utiliza uma organização baseada no padrão arquitetural **MVC (Model-View-Controller)**, complementada pela separação de responsabilidades entre os componentes da aplicação.
+
+A estrutura permite organizar o código-fonte, facilitar a manutenção e melhorar a comunicação entre as diferentes camadas.
+
+### Fluxo de funcionamento
+
+```text
+             USUÁRIO
+                |
+                v
+          INTERFACE WEB
+           HTML / CSS
+            Thymeleaf
+                |
+                v
+           CONTROLLER
+                |
+                v
+             SERVICE
+                |
+                v
+            REPOSITORY
+                |
+                v
+              MYSQL
+```
+
+### Organização dos componentes
+
+| Componente | Responsabilidade |
 |---|---|
-| Java | Linguagem principal |
-| Spring Boot | Desenvolvimento do backend |
-| Spring MVC | Controle das requisições |
-| Spring Data JPA | Persistência de dados |
-| Hibernate | Mapeamento objeto-relacional |
-| MySQL | Banco de dados |
-| Thymeleaf | Integração entre Java e HTML |
-| HTML5 | Estrutura das páginas |
-| CSS3 | Estilização |
-| Bootstrap 5 | Responsividade e componentes |
-| JavaScript | Interatividade |
-| Chart.js | Gráficos administrativos |
-| Maven | Gerenciamento de dependências |
+| Model | Representação das entidades e dos dados. |
+| Controller | Recebimento e gerenciamento das requisições. |
+| Service | Organização das regras de negócio. |
+| Repository | Comunicação e persistência dos dados. |
+| View | Apresentação das informações ao usuário. |
 
-## 🎨 Identidade visual
+## 🗄️ Banco de Dados
 
-O EstetickElite utiliza uma identidade visual baseada em preto e dourado, buscando transmitir elegância, sofisticação e profissionalismo.
+O EstetickElite utiliza o MySQL para armazenar e organizar as informações necessárias ao funcionamento da aplicação.
 
-**Paleta de cores:**
+O banco de dados utilizado pelo projeto possui o seguinte nome:
 
-- Preto: `#080808`
-- Preto secundário: `#111111`
-- Preto dos cards: `#161616`
-- Cinza: `#222222`
-- Dourado: `#D4AF37`
-- Dourado claro: `#F0D56A`
-- Branco: `#FFFFFF`
-
-## 🗄️ Banco de dados
-
-O sistema utiliza o MySQL para armazenar e organizar as informações da aplicação.
+```sql
+db_estetickelite
+```
 
 Entre as principais entidades estão:
 
-- Clientes
-- Veículos
-- Agendamentos
-- Serviços
+- **Clientes:** armazenamento dos dados cadastrais e informações de acesso.
+- **Veículos:** informações dos automóveis vinculados aos clientes.
+- **Agendamentos:** registros dos atendimentos, datas, horários, serviços e respectivos status.
+- **Mensagens de Contato:** armazenamento das mensagens enviadas pelos usuários.
 
-O relacionamento entre clientes e veículos permite que um cliente possua um ou mais veículos cadastrados, enquanto cada veículo está associado a um cliente.
+Os relacionamentos entre as entidades contribuem para manter a integridade e a consistência das informações.
 
-## 📂 Estrutura do projeto
-
-A aplicação segue o padrão MVC (Model-View-Controller), organizando as responsabilidades em diferentes camadas.
-
-```text
-estetickelite01/
-│
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/br/estetickelite/
-│       │       ├── Controller/
-│       │       ├── Model/
-│       │       ├── Repository/
-│       │       └── ...
-│       │
-│       └── resources/
-│           ├── static/
-│           │   ├── css/
-│           │   ├── js/
-│           │   └── imagens/
-│           │
-│           ├── templates/
-│           │   ├── fragments/
-│           │   ├── admin/
-│           │   └── ...
-│           │
-│           └── application.properties/
-│
-├── pom.xml
-└── README.md
-```
-
-*Observação: estrutura ilustrativa, podendo ser ajustada conforme a organização final do projeto.*
-
-## 🚀 Como executar o projeto
+## 💻 Como Executar o Projeto
 
 ### 1. Pré-requisitos
 
 Antes de executar a aplicação, é necessário possuir:
 
-- Java JDK compatível com a versão configurada no projeto.
-- IntelliJ IDEA ou outra IDE Java.
-- MySQL Server.
+- Java JDK 25.
+- MySQL Server 8.0 ou superior.
+- IntelliJ IDEA ou outra IDE compatível com Java.
+- Git.
 - Maven.
 
 ### 2. Clonar o repositório
 
 ```bash
-git clone URL_DO_SEU_REPOSITORIO
+git clone https://github.com/SEU-USUARIO/estetickelite-oficial.git
 ```
 
-### 3. Criar o banco de dados
+### 3. Acessar a pasta do projeto
 
-No MySQL, crie o banco de dados:
+```bash
+cd estetickelite-oficial
+```
+
+### 4. Criar o banco de dados
+
+Acesse o MySQL Workbench e execute:
 
 ```sql
-CREATE DATABASE estetickelite;
+CREATE DATABASE db_estetickelite;
 ```
 
-### 4. Configurar a conexão
+### 5. Configurar a conexão com o banco
 
-Configure o arquivo `application.properties` com os dados do seu banco de dados:
+No arquivo `application.properties`, configure as informações de conexão:
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/estetickelite
+spring.datasource.url=jdbc:mysql://localhost:3306/db_estetickelite
 spring.datasource.username=SEU_USUARIO
 spring.datasource.password=SUA_SENHA
 
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
+
+spring.thymeleaf.cache=false
+
+server.port=80
 ```
 
-Utilize as configurações de conexão compatíveis com o ambiente do projeto.
+**Importante:** substitua as credenciais pelos dados configurados no seu ambiente. Não publique senhas reais no GitHub.
 
-### 5. Executar a aplicação
+### 6. Executar a aplicação
 
-Pelo terminal, na pasta do projeto:
+Pelo terminal, execute:
 
 ```bash
 mvn spring-boot:run
 ```
 
-Ou execute a classe principal diretamente pela IDE.
+Também é possível abrir o projeto no IntelliJ IDEA e executar a classe principal da aplicação.
 
-### 6. Acessar o sistema
+### 7. Acessar o sistema
 
-Após iniciar a aplicação, acesse:
+Após iniciar a aplicação, acesse pelo navegador:
 
 ```text
-http://localhost:80
+http://localhost
 ```
 
-*O endereço depende da porta configurada no arquivo application.properties.*
+## 🎨 Identidade Visual
 
-## 🔐 Segurança
+O EstetickElite possui uma identidade visual própria, desenvolvida com uma proposta moderna e elegante.
 
-O projeto contempla mecanismos de acesso às áreas de clientes e administração.
+A interface utiliza uma combinação de cores que busca transmitir sofisticação e profissionalismo.
 
-As credenciais do banco de dados devem ser mantidas fora do repositório público, evitando a exposição de informações sensíveis.
+| Cor | Aplicação |
+|---|---|
+| Preto | Fundo principal |
+| Cinza-escuro | Seções e componentes |
+| Dourado | Destaques e elementos de identidade visual |
+| Branco | Textos e informações |
 
-## 📈 Melhorias futuras
+A identidade visual é aplicada nas páginas públicas e nas funcionalidades administrativas.
 
-- Aprimoramento da segurança e autenticação.
-- Integração com meios reais de pagamento.
-- Envio automático de notificações sobre agendamentos.
-- Histórico de serviços realizados por veículo.
-- Relatórios administrativos mais completos.
-- Melhorias na experiência do usuário.
+## 🔒 Segurança
 
-## 🎓 Trabalho de Conclusão de Curso
+O sistema contempla mecanismos de proteção e controle de acesso, incluindo:
 
-Projeto desenvolvido para fins acadêmicos, como parte do Trabalho de Conclusão de Curso (TCC), com foco na aplicação prática dos conhecimentos adquiridos durante a formação técnica em desenvolvimento de sistemas.
+- Autenticação por login e senha.
+- Armazenamento de senhas utilizando BCrypt.
+- Separação entre acesso de clientes e administradores.
+- Controle de acesso às funcionalidades administrativas.
+- Relacionamento entre clientes e seus respectivos veículos.
+- Validação das informações recebidas pelos formulários.
 
-## 👨‍💻 Desenvolvedor
+## 🚧 Limitações do Projeto
 
-**Lucas Segura Pereira**
+A versão atual possui um escopo definido para atender às necessidades principais de gerenciamento de uma estética automotiva.
 
-Desenvolvimento de Sistemas
+Não fazem parte do escopo desta versão:
 
-**Projeto:** EstetickElite
+- Aplicativos móveis nativos para Android e iOS.
+- Processamento real de pagamentos por cartão ou Pix.
+- Integração automatizada com WhatsApp e redes sociais.
+- Integração com sistemas ERP ou CRM.
+- Notificações automáticas por e-mail ou SMS.
+- Controle financeiro avançado.
+- Controle automatizado de estoque.
+- Emissão integrada de notas fiscais.
+
+## 🚀 Possibilidades de Evolução
+
+Como possibilidades de melhorias futuras, o projeto poderá receber:
+
+- Aprimoramento do histórico de serviços dos veículos.
+- Implementação de relatórios gerenciais.
+- Recursos adicionais de acompanhamento dos atendimentos.
+- Integração com serviços externos de comunicação.
+- Melhorias na experiência de utilização.
+- Novos recursos administrativos.
+
+## 👨‍💻 Equipe de Desenvolvimento
+
+Projeto desenvolvido por alunos do curso Técnico em Desenvolvimento de Sistemas do SENAI Mairinque.
+
+| Integrante | Responsabilidade |
+|---|---|
+| Lucas Segura Pereira | Gerenciamento do projeto e desenvolvimento Back-End |
+| David Lodigiani | Desenvolvimento Front-End e QA |
+| Samantha Antonella Duarte Mendonça | Product Owner |
+| Samuel Moysés dos Santos Gonçalves | DevOps e gerenciamento do GitHub |
+
+## 🎓 Informações Acadêmicas
+
+**Instituição:** SENAI Mairinque  
+**Curso:** Técnico em Desenvolvimento de Sistemas  
+**Turma:** Dev T2b  
+**Disciplina:** Projetos de Software  
+**Professor orientador:** Vanderlei Pereira de Moraes  
+**Ano:** 2026
+
+## 📄 Licença
+
+Este projeto foi desenvolvido para fins acadêmicos, como parte do Trabalho de Conclusão de Curso do Técnico em Desenvolvimento de Sistemas.
 
 ---
 
-© 2026 EstetickElite. Todos os direitos reservados.
+<p align="center">
+  <strong>ESTETICKELITE</strong>
+  <br>
+  Estética automotiva com qualidade e excelência.
+  <br><br>
+  Desenvolvido com dedicação pela equipe EstetickElite © 2026.
+</p>
